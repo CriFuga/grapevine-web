@@ -23,7 +23,7 @@ window.GRAPEVINE_CONFIG = {
 
     /* The store listing, once testers can install (or once the app is public):
        "https://play.google.com/store/apps/details?id=com.fugush.grapevine". */
-    playStore: ""
+    playStore: "https://play.google.com/store/apps/details?id=com.fugush.grapevine"
   },
 
   /* Contact address for feedback and privacy requests. */
