@@ -19,7 +19,7 @@ window.GRAPEVINE_CONFIG = {
 
     /* Step 2: the Play Console opt-in page of the closed test,
        usually "https://play.google.com/apps/testing/com.fugush.grapevine". */
-    betaOptIn: "",
+    betaOptIn: "https://play.google.com/apps/testing/com.fugush.grapevine",
 
     /* The store listing, once testers can install (or once the app is public):
        "https://play.google.com/store/apps/details?id=com.fugush.grapevine". */
