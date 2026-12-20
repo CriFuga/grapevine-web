@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grapevine — News e diario di bordo</title>
+  <meta name="description" content="Le novità di Grapevine, la chat di gruppo senza internet: cosa è cambiato, versione dopo versione.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://crifuga.github.io/grapevine-web/news.html">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grapevine — News e diario di bordo">
+  <meta property="og:description" content="Cosa è cambiato in Grapevine, versione dopo versione.">
+  <meta property="og:url" content="https://crifuga.github.io/grapevine-web/news.html">
+  <meta property="og:image" content="https://crifuga.github.io/grapevine-web/assets/img/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/news-data.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Grapevine</a>
+      <nav class="nav" id="site-nav" aria-label="Menu principale">
+        <a href="index.html#come-funziona">Come funziona</a>
+        <a href="index.html#funzioni">Funzioni</a>
+        <a href="index.html#sicurezza">Sicurezza</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="news.html" aria-current="page">News</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="index.html#beta">Partecipa alla beta</a>
+      <button class="nav-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container narrow">
+    <section class="page-hero" aria-labelledby="page-title">
+      <span class="label">Diario di bordo</span>
+      <div class="led-panel"><h1 class="led" id="page-title">News</h1></div>
+      <p class="intro">Cosa è cambiato in Grapevine, dal primo messaggio passato tra due telefoni a oggi. Le voci più nuove sono in cima.</p>
+      <div class="news-head">
+        <span class="status">Versione <span data-release="version">0.1.0</span> · build <span data-release="build">352</span></span>
+        <span class="status amber"><span data-release="stage">Beta chiusa in preparazione</span></span>
+      </div>
+    </section>
+
+    <div class="news-list" data-news>
+      <noscript><p class="news-empty">Per leggere le novità attiva JavaScript: questa pagina le legge da <a href="assets/js/news-data.js">assets/js/news-data.js</a>.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Grapevine</a>
+      <nav class="foot-nav" aria-label="Link del sito">
+        <a href="index.html#come-funziona">Come funziona</a>
+        <a href="index.html#funzioni">Funzioni</a>
+        <a href="index.html#sicurezza">Sicurezza</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="news.html">News</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="delete-data.html">Cancellare i dati</a>
+      </nav>
+      <p class="copy">
+        <span>© 2026 Fugush · Grapevine</span>
+        <span>Nessun cookie · nessun tracciamento</span>
+        <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

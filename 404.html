@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grapevine — Pagina non trovata</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <script>
+    // GitHub Pages serves this page for any missing path, however deep: on a project site
+    // (user.github.io/<repo>/...) resolve the relative links below against the repository root.
+    (function () {
+      if (!/\.github\.io$/.test(location.hostname)) return;
+      var repo = location.pathname.split("/")[1];
+      if (!repo) return;
+      var base = document.createElement("base");
+      base.href = "/" + repo + "/";
+      document.head.appendChild(base);
+    })();
+    document.documentElement.classList.add("js");
+  </script>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Grapevine</a>
+    </div>
+  </header>
+
+  <main id="main" class="container narrow lost">
+    <span class="status red blink">Volo cancellato</span>
+    <div class="led-panel"><h1 class="led">404</h1></div>
+    <div class="pass">
+      <div class="strip"><span>Avviso ai passeggeri</span><span>Gate ?</span></div>
+      <div class="body">
+        <h2>Questa pagina non è in partenza</h2>
+        <p>Il link è sbagliato o la pagina non c'è più. Torna al tabellone e riprova da lì.</p>
+        <div class="buttons">
+          <a class="btn btn-ink" href="index.html">Torna alla home</a>
+          <a class="btn btn-outline" href="news.html">News</a>
+        </div>
+      </div>
+      <div class="stub">
+        <span>Volo<b>GV-404</b></span>
+        <span>Stato<b>—</b></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

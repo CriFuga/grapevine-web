@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grapevine — chat di gruppo senza internet</title>
+  <meta name="description" content="Grapevine è la chat di gruppo per chi viaggia insieme e funziona senza internet: i telefoni si parlano via Bluetooth. Niente server, niente account, messaggi cifrati end-to-end.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://crifuga.github.io/grapevine-web/">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+
+  <!-- Social preview (read by link previews, never loaded by the page itself) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Grapevine">
+  <meta property="og:title" content="Grapevine — chat di gruppo senza internet">
+  <meta property="og:description" content="I telefoni si parlano via Bluetooth: in aereo, in nave, in montagna, al campeggio. Niente server, niente account.">
+  <meta property="og:url" content="https://crifuga.github.io/grapevine-web/">
+  <meta property="og:image" content="https://crifuga.github.io/grapevine-web/assets/img/cover.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/news-data.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Grapevine</a>
+      <nav class="nav" id="site-nav" aria-label="Menu principale">
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#funzioni">Funzioni</a>
+        <a href="#sicurezza">Sicurezza</a>
+        <a href="#faq">FAQ</a>
+        <a href="news.html">News</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="#beta">Partecipa alla beta</a>
+      <button class="nav-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="status">Nessun segnale richiesto</span>
+          <div class="led-panel"><h1 class="led" id="hero-title" data-flap="load">Grapevine</h1></div>
+          <p class="lead">La chat di gruppo per chi viaggia insieme. <strong>Funziona senza internet</strong>: i telefoni si parlano via Bluetooth, in aereo, in nave, in montagna o al campeggio.</p>
+          <p class="sub">Niente server, niente account, niente numero di telefono. I messaggi passano di telefono in telefono, cifrati, fino a chi è in fondo al gruppo.</p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#beta">Partecipa alla beta</a>
+            <a class="btn btn-outline" href="#come-funziona">Guarda come funziona</a>
+          </div>
+          <p class="fineprint">Gratis · Android 10 e successivi · iPhone più avanti</p>
+        </div>
+
+        <!-- A conversation drawn in HTML, in the app's board look (decorative: the text says it all) -->
+        <div class="phone-wrap" aria-hidden="true">
+          <span class="ping"></span><span class="ping late"></span>
+          <div class="phone hero-phone">
+            <div class="screen">
+              <div class="statusbar"><span>10:43</span><span class="cam"></span><span>✈︎ 82%</span></div>
+              <div class="chat-top">
+                <span class="back">←</span>
+                <span class="tile-stack"><span class="tile coral">M</span><span class="tile green">G</span></span>
+                <span class="title">
+                  <span class="name">Weekend a Lisbona ✈️</span>
+                  <span class="status">3 di 4 a portata</span>
+                </span>
+                <span class="top-icons">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
+                </span>
+              </div>
+              <div class="messages">
+                <div class="msg run-start">
+                  <span class="tile green">G</span>
+                  <div class="bubble"><span class="who c-green">Giulia</span>Gate 14, stanno imbarcando!<span class="meta">10:20</span></div>
+                </div>
+                <div class="msg mine run-start">
+                  <div class="bubble">Arrivo 🏃<span class="meta">10:21 <span class="read"><svg viewBox="0 0 16 10"><path d="M1 5.5l3 3 6-7M7 7.5l1 1 6-7"/></svg></span></span></div>
+                </div>
+                <div class="new-line">NUOVI MESSAGGI</div>
+                <div class="msg run-start">
+                  <span class="tile coral">M</span>
+                  <div class="bubble"><span class="who c-coral">Marco</span>Siamo alla fila 23. Voi dove siete?<span class="meta">10:41</span></div>
+                </div>
+                <div class="msg mine run-start">
+                  <div class="bubble">Fila 8, lato finestrino<span class="meta">10:41 <span class="read"><svg viewBox="0 0 16 10"><path d="M1 5.5l3 3 6-7M7 7.5l1 1 6-7"/></svg></span></span></div>
+                </div>
+                <div class="msg run-start">
+                  <span class="tile-spot"></span>
+                  <div class="bubble"><span class="who c-lime">Sara</span>
+                    <div class="voice">
+                      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+                      <span class="meter"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:85%"></i><i class="off" style="--h:60%"></i><i class="off" style="--h:35%"></i><i class="off" style="--h:75%"></i><i class="off" style="--h:50%"></i><i class="off" style="--h:90%"></i><i class="off" style="--h:40%"></i><i class="off" style="--h:25%"></i><i class="off" style="--h:55%"></i></span>
+                      <span class="len">0:12</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="msg has-reaction">
+                  <span class="tile lime">S</span>
+                  <div class="bubble">Il carrello dei panini è arrivato da noi 🥪<span class="meta">10:42</span><span class="reaction">😂 2</span></div>
+                </div>
+                <div class="msg mine run-start">
+                  <div class="bubble">Tenetene uno da parte!<span class="meta">10:43 <span class="partial">2/3</span></span></div>
+                </div>
+              </div>
+              <div class="composer">
+                <span class="field">Messaggio</span>
+                <span class="mic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD STRIP ==================== -->
+    <div class="departures">
+      <ul aria-label="Grapevine in breve">
+        <li><b>Rete</b><span data-flap>Bluetooth LE</span></li>
+        <li><b>Server</b><span data-flap>Nessuno</span></li>
+        <li><b>Account</b><span data-flap>Nessuno</span></li>
+        <li><b>Cifratura</b><span data-flap>End-to-end</span></li>
+        <li><b>Prezzo</b><span data-flap>Gratis</span></li>
+      </ul>
+    </div>
+
+    <!-- ==================== HOW IT WORKS: one animated scene, four steps ==================== -->
+    <section id="come-funziona" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="idx">01</span><span data-flap>Come funziona</span></p>
+          <h2 id="how-title">Una rete che viaggia con voi</h2>
+          <p>Niente antenne né Wi-Fi: i telefoni del gruppo si collegano tra loro via Bluetooth e si passano i messaggi a vicenda.</p>
+        </div>
+
+        <div class="how" data-how>
+          <ol class="how-steps">
+            <li class="how-step" data-scene="1">
+              <button type="button" class="how-btn" aria-controls="how-stage">
+                <span class="n">01</span><span class="t">Crea il gruppo e mostra il QR</span>
+                <span class="progress" aria-hidden="true"><i></i></span>
+              </button>
+              <p>Dai un nome al gruppo e mostra il codice: chi è con te lo inquadra con Grapevine ed è dentro. Il codice si mostra solo di persona e non finisce negli screenshot.</p>
+            </li>
+            <li class="how-step" data-scene="2">
+              <button type="button" class="how-btn" aria-controls="how-stage">
+                <span class="n">02</span><span class="t">Niente QR? Bastano quattro emoji</span>
+                <span class="progress" aria-hidden="true"><i></i></span>
+              </button>
+              <p>Chi è già nel gruppo invita i telefoni vicini anche senza codice. Su entrambi gli schermi girano quattro emoji: se coincidono, l'invito è arrivato al telefono giusto.</p>
+            </li>
+            <li class="how-step" data-scene="3">
+              <button type="button" class="how-btn" aria-controls="how-stage">
+                <span class="n">03</span><span class="t">I messaggi fanno il passaparola</span>
+                <span class="progress" aria-hidden="true"><i></i></span>
+              </button>
+              <p>Ogni telefono passa i messaggi del gruppo a quelli che ha a portata, fino a cinque salti di fila. Durante il viaggio restano cifrati: li leggono solo i membri.</p>
+            </li>
+            <li class="how-step" data-scene="4">
+              <button type="button" class="how-btn" aria-controls="how-stage">
+                <span class="n">04</span><span class="t">Chi torna si rimette in pari</span>
+                <span class="progress" aria-hidden="true"><i></i></span>
+              </button>
+              <p>Chi era fuori portata riceve quello che si è perso appena torna vicino a qualcuno del gruppo. Ogni messaggio ha la sua ricevuta: sai chi l'ha ricevuto e chi l'ha letto.</p>
+            </li>
+          </ol>
+
+          <!-- The scene: positions are percentages of the stage (x, y). Decorative: the steps above say it all. -->
+          <div class="stage" id="how-stage" aria-hidden="true" data-scene="3">
+            <div class="hud">
+              <span class="status" data-hud>Arrivato a tutti · 5 salti</span>
+              <span class="hud-count" data-hud-count></span>
+            </div>
+
+            <span class="ring" style="--x:13;--y:58"></span>
+            <span class="ring" style="--x:27;--y:32"></span>
+            <span class="ring" style="--x:42;--y:66"></span>
+            <span class="ring" style="--x:58;--y:34"></span>
+            <span class="ring" style="--x:72;--y:60"></span>
+            <span class="ring" style="--x:89;--y:36"></span>
+
+            <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line data-line="ab" x1="13" y1="58" x2="27" y2="32" class="on"/>
+              <line data-line="bc" x1="27" y1="32" x2="42" y2="66" class="on"/>
+              <line data-line="cd" x1="42" y1="66" x2="58" y2="34" class="on"/>
+              <line data-line="de" x1="58" y1="34" x2="72" y2="60" class="on"/>
+              <line data-line="ef" x1="72" y1="60" x2="89" y2="36" class="on"/>
+              <line data-line="ac" x1="13" y1="58" x2="42" y2="66"/>
+              <line data-line="eg" x1="72" y1="60" x2="84" y2="80"/>
+              <line data-line="scan" x1="27" y1="32" x2="13" y2="33" class="beam"/>
+            </svg>
+
+            <div class="node member" data-node="a" style="--x:13;--y:58"><span class="tile amber">TU</span><span class="name">Tu</span></div>
+            <div class="node member" data-node="b" style="--x:27;--y:32"><span class="tile green">G</span><span class="name">Giulia</span></div>
+            <div class="node member" data-node="c" style="--x:42;--y:66"><span class="tile coral">M</span><span class="name">Marco</span></div>
+            <div class="node member" data-node="d" style="--x:58;--y:34"><span class="tile lime">S</span><span class="name">Sara</span></div>
+            <div class="node member" data-node="e" style="--x:72;--y:60"><span class="tile sand">P</span><span class="name">Paolo</span></div>
+            <div class="node member" data-node="f" style="--x:89;--y:36"><span class="tile white">E</span><span class="name">Elena</span></div>
+            <div class="node away" data-node="g" style="--x:95;--y:90"><span class="tile">L</span><span class="name">Luca</span></div>
+
+            <div class="qr-pop" style="--x:13;--y:58"><img src="assets/img/invite.svg" alt="" width="64" height="64"></div>
+            <div class="flap-pop" data-flaps-for="a" style="--x:13;--y:58"><span class="flap"><span>🍇</span></span><span class="flap"><span>🚂</span></span><span class="flap"><span>🦊</span></span><span class="flap"><span>⛺</span></span></div>
+            <div class="flap-pop" data-flaps-for="c" style="--x:42;--y:66"><span class="flap"><span>🍇</span></span><span class="flap"><span>🚂</span></span><span class="flap"><span>🦊</span></span><span class="flap"><span>⛺</span></span></div>
+            <div class="say" style="--x:13;--y:58">Ci vediamo al gate 14</div>
+            <span class="dot" data-dot></span>
+            <span class="dot small" data-sync style="--x1:72;--y1:60;--x2:84;--y2:80"></span>
+            <span class="dot small" data-sync style="--x1:72;--y1:60;--x2:84;--y2:80"></span>
+            <span class="dot small" data-sync style="--x1:72;--y1:60;--x2:84;--y2:80"></span>
+
+            <div class="legend"><span class="lg-in">A portata</span><span class="lg-out">Fuori portata</span><span class="lg-link">Collegamento Bluetooth</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES: a tour of the real screens ==================== -->
+    <section id="funzioni" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="idx">02</span><span data-flap>Funzioni</span></p>
+          <h2 id="features-title">Una chat vera, anche senza rete</h2>
+          <p>Le schermate sono quelle dell'app. Scegli una voce per vederla.</p>
+        </div>
+
+        <div class="tour" data-tour>
+          <div class="tour-tabs" role="tablist" aria-label="Funzioni di Grapevine">
+            <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true"><span class="n">01</span><span class="t">In chat</span><span class="progress" aria-hidden="true"><i></i></span></button>
+            <button type="button" role="tab" id="tab-receipts" aria-controls="panel-receipts" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">Consegnato e letto</span><span class="progress" aria-hidden="true"><i></i></span></button>
+            <button type="button" role="tab" id="tab-rollcall" aria-controls="panel-rollcall" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">Chi c'è?</span><span class="progress" aria-hidden="true"><i></i></span></button>
+            <button type="button" role="tab" id="tab-nearby" aria-controls="panel-nearby" aria-selected="false" tabindex="-1"><span class="n">04</span><span class="t">Vicini</span><span class="progress" aria-hidden="true"><i></i></span></button>
+            <button type="button" role="tab" id="tab-chats" aria-controls="panel-chats" aria-selected="false" tabindex="-1"><span class="n">05</span><span class="t">Le chat</span><span class="progress" aria-hidden="true"><i></i></span></button>
+            <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1"><span class="n">06</span><span class="t">Impostazioni</span><span class="progress" aria-hidden="true"><i></i></span></button>
+          </div>
+
+          <div class="tour-phone">
+            <div class="phone">
+              <div class="screen">
+                <div class="statusbar"><span>19:34</span><span class="cam"></span><span>82%</span></div>
+                <div class="shots">
+                  <img class="shot is-active" data-for="chat" src="assets/img/screen-chat.webp" alt="Conversazione di gruppo con messaggi, reazioni, una risposta e una foto da vedere una volta" width="600" height="1252">
+                  <img class="shot" data-for="receipts" src="assets/img/screen-receipts.webp" alt="Scheda di un messaggio: reazioni, ora di invio e chi l'ha letto" width="600" height="1252" loading="lazy">
+                  <img class="shot" data-for="rollcall" src="assets/img/screen-rollcall.webp" alt="Appello del gruppo: presenti tre su tre" width="600" height="1252" loading="lazy">
+                  <img class="shot" data-for="nearby" src="assets/img/screen-nearby.webp" alt="Radar dei vicini con le persone a portata e fuori portata" width="600" height="1252" loading="lazy">
+                  <img class="shot" data-for="chats" src="assets/img/screen-chats.webp" alt="Lista delle chat: compagni vicini in alto, gruppi del viaggio sotto" width="600" height="1252" loading="lazy">
+                  <img class="shot" data-for="settings" src="assets/img/screen-settings.webp" alt="Impostazioni: profilo, privacy e modalità della batteria" width="600" height="1252" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tour-panels">
+            <div class="tour-panel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" data-shot="chat">
+              <h3>Vocali, foto e risposte</h3>
+              <ul>
+                <li><b>Vocali fino a 30 secondi.</b> Tieni premuto il microfono e parla, lascia e il vocale parte. Scorri in su per registrare senza tenere il dito.</li>
+                <li><b>Foto che si vedono una volta.</b> Aperte, si dissolvono. Quelle scattate in Grapevine non finiscono nella galleria.</li>
+                <li><b>Reazioni e risposte.</b> Un'emoji su un messaggio, o una risposta che lo cita.</li>
+              </ul>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="panel-receipts" aria-labelledby="tab-receipts" data-shot="receipts" hidden>
+              <h3>Sai chi l'ha ricevuto</h3>
+              <ul>
+                <li><b>“2/3” e la spia ambra.</b> Il conto dice a quanti è arrivato il messaggio; quando tutti l'hanno letto si accende la spia.</li>
+                <li><b>Il viaggio di un messaggio.</b> Tienilo premuto: chi lo ha, chi l'ha letto e quando.</li>
+                <li><b>Elimina per tutti.</b> Sparisce dagli altri telefoni appena la notizia li raggiunge.</li>
+              </ul>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="panel-rollcall" aria-labelledby="tab-rollcall" data-shot="rollcall" hidden>
+              <h3>L'appello del gruppo</h3>
+              <ul>
+                <li><b>Un tocco su “Chi c'è?”.</b> La chiamata passa di telefono in telefono e ogni telefono del gruppo risponde da solo.</li>
+                <li><b>Presenti e assenti.</b> Chi è a portata, chi risponde attraverso gli altri e chi manca, con l'ora dell'ultimo contatto.</li>
+              </ul>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="panel-nearby" aria-labelledby="tab-nearby" data-shot="nearby" hidden>
+              <h3>Il radar di chi è intorno</h3>
+              <ul>
+                <li><b>A portata o no.</b> Chi del gruppo è vicino, su un radar che si aggiorna da solo.</li>
+                <li><b>Chat dirette senza codice.</b> Tocchi un telefono vicino, confrontate quattro emoji e l'altra persona accetta.</li>
+                <li><b>Chi arriva.</b> Una notifica quando qualcuno con Grapevine entra a portata.</li>
+              </ul>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="panel-chats" aria-labelledby="tab-chats" data-shot="chats" hidden>
+              <h3>Tutto il viaggio in una lista</h3>
+              <ul>
+                <li><b>Compagni e gruppi.</b> Chi è vicino in cima, i gruppi del viaggio sotto.</li>
+                <li><b>Ricerca.</b> Nei messaggi di una chat; maiuscole e accenti non contano.</li>
+                <li><b>Silenzio quando serve.</b> Gruppi silenziati, “Non disturbare” e risposte direttamente dalle notifiche o dalle bolle.</li>
+              </ul>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" data-shot="settings" hidden>
+              <h3>Decidi tu quanto consuma</h3>
+              <ul>
+                <li><b>Eco, Bilanciata o Veloce.</b> Scegli tra rapidità e autonomia della batteria.</li>
+                <li><b>Sempre in ascolto.</b> Funziona a schermo spento, si riaccende dopo un riavvio e si accende dalle Impostazioni rapide.</li>
+                <li><b>Privacy a portata di dito.</b> Conferme di lettura e visibilità ai vicini si spengono con un tocco.</li>
+              </ul>
+            </div>
+            <button type="button" class="link-btn" data-open-shots>Vedi gli screenshot dello Store</button>
+          </div>
+        </div>
+
+        <!-- The framed Play Store screenshots, opened in the lightbox -->
+        <ul class="store-shots" hidden>
+          <li data-full="assets/img/shot-1.webp" data-alt="Senza internet: la chat del gruppo anche senza campo"></li>
+          <li data-full="assets/img/shot-2.webp" data-alt="Un gruppo per viaggio: aereo, montagna o concerto"></li>
+          <li data-full="assets/img/shot-3.webp" data-alt="Chi c'è: l'appello, i telefoni rispondono da soli"></li>
+          <li data-full="assets/img/shot-4.webp" data-alt="Consegnato e letto: sai chi ha ricevuto il messaggio"></li>
+          <li data-full="assets/img/shot-5.webp" data-alt="Vicini: chi del gruppo è a portata"></li>
+          <li data-full="assets/img/shot-6.webp" data-alt="Privato: niente server, niente account"></li>
+          <li data-full="assets/img/shot-7.webp" data-alt="Batteria: tre modalità per risparmiarla"></li>
+        </ul>
+        <dialog class="lightbox" id="lightbox" aria-label="Screenshot dello Store">
+          <img src="assets/img/shot-1.webp" alt="" width="720" height="1280">
+          <div class="lb-bar">
+            <button type="button" data-lb-prev aria-label="Screenshot precedente">‹</button>
+            <span class="lb-caption"></span>
+            <button type="button" data-lb-next aria-label="Screenshot successivo">›</button>
+            <button type="button" data-lb-close aria-label="Chiudi">✕</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- ==================== PRIVACY & SECURITY ==================== -->
+    <section id="sicurezza" aria-labelledby="security-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="idx">03</span><span data-flap>Privacy e sicurezza</span></p>
+          <h2 id="security-title">Nulla da dichiarare</h2>
+          <p>Grapevine non ha server: un messaggio non passa da nessun posto che non sia un telefono del gruppo. Ecco cosa gli succede lungo la strada.</p>
+        </div>
+
+        <!-- The journey of one message: written, sealed in the air, opened and verified on arrival -->
+        <div class="cipher" data-cipher>
+          <div class="c-col">
+            <span class="label">Sul tuo telefono</span>
+            <div class="c-bubble mine"><span data-c-plain>Ci vediamo al gate 14</span><span class="caret" aria-hidden="true"></span></div>
+            <span class="status" data-c-s1>Scritto in chiaro</span>
+          </div>
+
+          <div class="c-air">
+            <span class="label">Nell'aria, via Bluetooth</span>
+            <div class="c-block">
+              <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path class="shackle" d="M8 10.5v-3a4 4 0 0 1 8 0v3"/></svg>
+              <code data-c-air>9F2C 7A1E 03D4 B86F 5C21 E9A0 47BD</code>
+            </div>
+            <div class="c-tags">
+              <span class="c-tag" data-c-tag1>Cifrato · ChaCha20-Poly1305</span>
+              <span class="c-tag stamp" data-c-tag2>Firmato · Ed25519</span>
+            </div>
+            <div class="c-outsider">
+              <span class="tile">?</span>
+              <span><b>Un telefono che non è nel gruppo</b><span class="status red" data-c-s2>Vede solo questo</span></span>
+            </div>
+          </div>
+
+          <div class="c-col">
+            <span class="label">Sul telefono di Giulia</span>
+            <div class="c-bubble theirs"><span class="who c-green">Tu</span><span data-c-open>Ci vediamo al gate 14</span></div>
+            <span class="status" data-c-s3>Firma verificata</span>
+          </div>
+        </div>
+
+        <div class="privacy-grid">
+          <div class="pass declaration">
+            <div class="strip"><span>Dichiarazione doganale</span><span>GV-01</span></div>
+            <div class="body">
+              <h3>Cosa raccoglie Grapevine</h3>
+              <dl>
+                <div class="line"><dt>Server</dt><dd>0</dd></div>
+                <div class="line"><dt>Account</dt><dd>0</dd></div>
+                <div class="line"><dt>Numero di telefono</dt><dd>Non serve</dd></div>
+                <div class="line"><dt>Permesso internet</dt><dd>No</dd></div>
+                <div class="line"><dt>Pubblicità</dt><dd>0</dd></div>
+                <div class="line"><dt>Statistiche e tracciamento</dt><dd>0</dd></div>
+                <div class="line"><dt>Dati raccolti</dt><dd>0</dd></div>
+              </dl>
+              <span class="stamp" aria-hidden="true">Controllato</span>
+            </div>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt>Cifratura end-to-end</dt>
+              <dd>Messaggi, vocali e foto sono cifrati con <span class="tech">ChaCha20-Poly1305</span> e la chiave del gruppo o della chat. Anche chi fa il passaparola è un membro; nessun altro può leggerli.</dd>
+            </div>
+            <div>
+              <dt>Firme</dt>
+              <dd>Ogni messaggio porta la firma <span class="tech">Ed25519</span> di chi lo scrive: nessuno può spacciarsi per un altro o cambiarne una parola.</dd>
+            </div>
+            <div>
+              <dt>Sul telefono</dt>
+              <dd>La cronologia sta in un database cifrato (<span class="tech">SQLCipher</span>). Le chiavi nascono sul telefono e restano nel suo archivio sicuro.</dd>
+            </div>
+            <div>
+              <dt>Nessun server</dt>
+              <dd>Ti presenti con un nome e un'emoji, niente altro. L'app per Android non ha nemmeno il permesso di usare internet.</dd>
+            </div>
+            <div>
+              <dt>Questo sito</dt>
+              <dd>Nessun cookie, nessuna statistica, nessun font o script caricato da altri siti.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="buttons privacy-more">
+          <a class="btn btn-outline" href="privacy.html">Leggi l'informativa privacy</a>
+          <a class="btn btn-outline" href="delete-data.html">Come cancellare i dati</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LATEST NEWS ==================== -->
+    <section id="novita" aria-labelledby="news-title">
+      <div class="container">
+        <div class="split">
+          <div class="section-head">
+            <p class="kicker"><span class="idx">04</span><span data-flap>Diario di bordo</span></p>
+            <h2 id="news-title">Ultime novità</h2>
+            <p>Grapevine cresce un passo alla volta. Qui l'ultimo, gli altri nelle News.</p>
+            <a class="btn btn-outline" href="news.html">Tutte le novità</a>
+          </div>
+          <div class="news-list compact" data-news data-news-limit="1" data-news-heading="3">
+            <noscript><p class="news-empty">Le novità sono nella pagina <a href="news.html">News</a>.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="split">
+          <div class="section-head sticky">
+            <p class="kicker"><span class="idx">05</span><span data-flap>Domande frequenti</span></p>
+            <h2 id="faq-title">FAQ</h2>
+            <p>Non trovi la risposta? Scrivi a <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>.</p>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>Serve davvero niente internet?</summary>
+              <div class="answer">
+                <p>Niente: né rete mobile né Wi-Fi. I telefoni si parlano via Bluetooth Low Energy, che funziona anche in modalità aereo, se riaccendi il Bluetooth: Grapevine riparte da solo.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Fino a che distanza arrivano i messaggi?</summary>
+              <div class="answer">
+                <p>Tra due telefoni, di solito qualche decina di metri all'aperto; meno tra muri, lamiere e persone. Con il passaparola un messaggio fa fino a cinque salti di fila, quindi il gruppo può essere molto più sparpagliato.</p>
+                <p>Chi è fuori portata riceve tutto appena torna vicino a qualcuno del gruppo.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Devo tenere l'app aperta?</summary>
+              <div class="answer">
+                <p>No. Una volta acceso, Grapevine resta in ascolto anche a schermo spento o con l'app chiusa, con una notifica sempre visibile, e si riaccende da solo dopo un riavvio. Lo spegni quando vuoi dall'app, dalla notifica o dalle Impostazioni rapide.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Consuma tanta batteria?</summary>
+              <div class="answer">
+                <p>Dipende da quanto lavora la radio, e lo scegli tu: <strong>Eco</strong> pesa meno sulla batteria, <strong>Bilanciata</strong> è rapida ad app aperta e leggera in tasca, <strong>Veloce</strong> trova subito i telefoni ma consuma di più.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Chi può leggere i miei messaggi?</summary>
+              <div class="answer">
+                <p>Solo i membri del gruppo, o la persona della chat diretta. I messaggi sono cifrati end-to-end e firmati da chi li scrive; passano solo dai telefoni dei membri, e restano cifrati anche nella memoria del telefono.</p>
+                <p>Noi non possiamo leggerli: non abbiamo server e non riceviamo niente.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Serve un account o il numero di telefono?</summary>
+              <div class="answer">
+                <p>No. Al primo avvio scegli un nome e un'emoji per farti riconoscere. Restano sul tuo telefono e li puoi cambiare quando vuoi.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Funziona su iPhone?</summary>
+              <div class="answer">
+                <p>Non ancora. L'app per iPhone è in sviluppo e parla lo stesso protocollo della versione Android: arriverà più avanti. Per ora serve un telefono con Android 10 o successivo e il Bluetooth LE.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Perché su Android 10 e 11 chiede la posizione?</summary>
+              <div class="answer">
+                <p>Su quelle versioni Android chiede il permesso di posizione a qualsiasi app che cerca dispositivi Bluetooth. Grapevine non legge mai la tua posizione. Da Android 12 basta il permesso “Dispositivi nelle vicinanze”.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Se perdo o cambio telefono?</summary>
+              <div class="answer">
+                <p>Le chat esistono solo sui telefoni e non finiscono nei backup. Sul nuovo telefono Grapevine riparte da zero: chiedi di nuovo gli inviti dei gruppi. Le chat restano sui telefoni delle altre persone.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Come cancello i miei dati?</summary>
+              <div class="answer">
+                <p>Tutto è sul tuo telefono: in Impostazioni c'è <strong>“Elimina tutto”</strong>, e disinstallare l'app cancella ogni cosa. I dettagli sono nella pagina <a href="delete-data.html">Cancellare i dati</a>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Quanto costa?</summary>
+              <div class="answer">
+                <p>Niente. Grapevine è gratis, senza pubblicità e senza acquisti nell'app.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Chi c'è dietro Grapevine?</summary>
+              <div class="answer">
+                <p>Un progetto indipendente di Fugush. Domande, idee o un problema da segnalare? Scrivi a <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BETA / DOWNLOAD ==================== -->
+    <section id="beta" aria-labelledby="beta-title">
+      <div class="container">
+        <div class="pass">
+          <div class="strip"><span>Carta d'imbarco · Beta</span><span>Android</span></div>
+          <div class="body">
+            <h2 id="beta-title">Sali a bordo della beta</h2>
+            <p>Grapevine sta per aprire un test chiuso su Google Play. Bastano tre passi. <span data-pending-note="betaGroup">I link compariranno qui appena il test apre.</span></p>
+
+            <!-- The three buttons read their URLs from assets/js/config.js -->
+            <ol class="beta-steps">
+              <li>
+                <span class="n">1</span>
+                <div>
+                  <h3>Entra nel gruppo dei tester</h3>
+                  <p>Un Google Group aperto: serve solo per far parte del test.</p>
+                  <a class="btn btn-ink" data-link="betaGroup" aria-disabled="true" data-ready="Entra nel gruppo"><span data-text>Gruppo dei tester</span><span class="chip">In arrivo</span></a>
+                </div>
+              </li>
+              <li>
+                <span class="n">2</span>
+                <div>
+                  <h3>Diventa tester su Google Play</h3>
+                  <p>Con lo stesso account Google, accetta l'invito al test.</p>
+                  <a class="btn btn-ink" data-link="betaOptIn" aria-disabled="true" data-ready="Diventa tester"><span data-text>Invito al test</span><span class="chip">In arrivo</span></a>
+                </div>
+              </li>
+              <li>
+                <span class="n">3</span>
+                <div>
+                  <h3>Installa Grapevine</h3>
+                  <p>Scaricala da Google Play e accendila insieme a chi viaggia con te.</p>
+                  <a class="btn btn-ink" data-link="playStore" aria-disabled="true" data-ready="Scarica da Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17c0 .8.9 1.3 1.6.8l13-8.5c.6-.4.6-1.3 0-1.7l-13-8.1C5.9 2.3 5 2.7 5 3.5z"/></svg><span data-text>Google Play</span><span class="chip">In arrivo</span></a>
+                </div>
+              </li>
+            </ol>
+            <p>Resta nel test almeno due settimane: Google lo chiede prima dell'uscita pubblica. E raccontaci cosa funziona e cosa no a <a href="mailto:crifuga.dev@gmail.com?subject=Grapevine%20beta">crifuga.dev@gmail.com</a>.</p>
+          </div>
+          <div class="stub">
+            <span>Volo<b>GV-01</b></span>
+            <span>Gate<b>BLE</b></span>
+            <span>Richiede<b>Android 10+</b></span>
+            <span>Prezzo<b>Gratis</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Grapevine</a>
+      <nav class="foot-nav" aria-label="Link del sito">
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#funzioni">Funzioni</a>
+        <a href="#sicurezza">Sicurezza</a>
+        <a href="#faq">FAQ</a>
+        <a href="news.html">News</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="delete-data.html">Cancellare i dati</a>
+      </nav>
+      <p class="copy">
+        <span>© 2026 Fugush · Grapevine</span>
+        <span>Nessun cookie · nessun tracciamento</span>
+        <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
