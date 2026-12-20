@@ -16,7 +16,7 @@ in Italian and English. Code, comments and this README are in English.
 
 ```
 grapevine-web/
-├── index.html          Home: hero, how it works, features, privacy & security, gallery, latest news, FAQ, beta
+├── index.html          Home: hero, how it works (animated scene), feature tour, security explainer, news, FAQ, beta
 ├── news.html           Devlog / release notes, rendered from assets/js/news-data.js
 ├── privacy.html        Privacy policy (IT + EN). Google Play links to this file: keep its name
 ├── delete-data.html    How to delete the data (IT + EN): everything is on the phone, no accounts exist
@@ -28,13 +28,15 @@ grapevine-web/
     │   ├── config.js     ← EDIT THIS to fill in the beta and Google Play links
     │   ├── news-data.js  ← EDIT THIS to publish a devlog entry
     │   ├── news.js       Renders the devlog (News page and the latest entry on the home)
-    │   └── site.js       Menu, link config, hero/flap/hop animations, gallery lightbox
+    │   ├── site.js       Every page: menu, link config, split-flap titles
+    │   └── home.js       Home only: hero chat, how-it-works scene, feature tour, cipher explainer, Store screenshots dialog
     ├── fonts/          Geist and JetBrains Mono (TTF) with their OFL licenses
     └── img/
         ├── icon.svg, icon-512.png, icon-192.png, favicon.png   App icon
         ├── cover.png       Social preview (the Play feature graphic, 1024×500)
         ├── invite.svg      Decorative invite pattern of "how it works" (not a real QR code)
-        └── shot-1..7.webp  Phone screenshots, 720×1280
+        ├── screen-*.webp   Raw app screens shown in the feature tour, 600×1252
+        └── shot-1..7.webp  Framed Play Store screenshots (dialog under the tour), 720×1280
 ```
 
 ## Local preview
@@ -79,15 +81,25 @@ to build 352 (18 December 2026).
 
 ## Update the screenshots
 
-The gallery shows `assets/img/shot-1.webp` … `shot-7.webp`, currently the framed Play Store shots from
-`~/src/grapevine/promo/out/play/shots/`. To replace them, export 9:16 PNGs (1080×1920) and convert:
+Two sets, both from `~/src/grapevine/promo/`:
 
-```bash
-for i in 1 2 3 4 5 6 7; do magick ~/src/grapevine/promo/out/play/shots/shot-$i.png -resize 720x -quality 82 assets/img/shot-$i.webp; done
-```
+- **Feature tour** (`assets/img/screen-*.webp`): the raw app screens of `promo/public/play/` (1260×2630), shown
+  inside the drawn phone. Each tab of the tour in `index.html` names its screen with `data-shot` / `data-for`.
 
-Keep them around 720 px wide (50–65 KB each). Adding or removing a shot means adding or removing its `<li>` in
-the gallery of `index.html`, with its caption and alt text.
+  ```bash
+  P=~/src/grapevine/promo/public/play
+  for pair in 04-conversation:chat 05-sheet:receipts 06-rollcall:rollcall 07-nearby:nearby 03-chats:chats 08-settings:settings 01-welcome:welcome; do
+    magick $P/${pair%%:*}.png -resize 600x -quality 84 assets/img/screen-${pair##*:}.webp
+  done
+  ```
+
+- **Play Store screenshots** (`assets/img/shot-1..7.webp`): the framed 1080×1920 shots of `promo/out/play/shots/`,
+  shown all seven side by side in the dialog opened by "Vedi i 7 screenshot dello Store" under the tour (swipe,
+  arrows, dots or the keyboard). Their list and alt texts are the `<ul class="sd-strip">` of `index.html`.
+
+  ```bash
+  for i in 1 2 3 4 5 6 7; do magick ~/src/grapevine/promo/out/play/shots/shot-$i.png -resize 720x -quality 82 assets/img/shot-$i.webp; done
+  ```
 
 ## Deploy (GitHub Pages)
 
@@ -101,8 +113,12 @@ Only with Cristian's explicit go-ahead:
 ## Notes
 
 - The hero phone is drawn in HTML and CSS, so it needs no screenshot and stays sharp at any size.
-- Animations (messages rising, split-flap emoji, the hopping message) respect `prefers-reduced-motion`, pause
-  out of view, and every page reads in full without JavaScript except the devlog list.
+- "Come funziona" is one stage (`.stage` in `index.html`) driven by `initHow()` in `home.js`: the phones'
+  positions are percentages, the same numbers in the HTML and in the `POS` table of the script. The four steps
+  play in turn while the stage is in view; a tap on a step stops the autoplay and replays that step.
+- The explainers pause out of view. With `prefers-reduced-motion` nothing moves by itself: each explainer shows
+  its finished state and changes only on a tap. Without JavaScript every page reads in full (steps, tour texts
+  and the cipher's final state), except the devlog list.
 - The fonts are TTF (~700 KB together). Converting them to subset WOFF2 would save most of that; it needs
   `fonttools`/`woff2`, which are not installed here.
 - GitHub Pages logs visitors' IP addresses like any host; the privacy policy says so in section 10.

@@ -15,7 +15,7 @@ window.GRAPEVINE_CONFIG = {
   links: {
     /* Step 1 of the closed test: the open Google Group testers join first,
        e.g. "https://groups.google.com/g/<group-name>". */
-    betaGroup: "",
+    betaGroup: "https://groups.google.com/g/grapevine-app-beta",
 
     /* Step 2: the Play Console opt-in page of the closed test,
        usually "https://play.google.com/apps/testing/com.fugush.grapevine". */
@@ -27,5 +27,5 @@ window.GRAPEVINE_CONFIG = {
   },
 
   /* Contact address for feedback and privacy requests. */
-  contactEmail: "crifuga.dev@gmail.com"
+  contactEmail: "zerograpevine@gmail.com"
 };

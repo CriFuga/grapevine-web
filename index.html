@@ -215,7 +215,7 @@
             <div class="node member" data-node="d" style="--x:58;--y:34"><span class="tile lime">S</span><span class="name">Sara</span></div>
             <div class="node member" data-node="e" style="--x:72;--y:60"><span class="tile sand">P</span><span class="name">Paolo</span></div>
             <div class="node member" data-node="f" style="--x:89;--y:36"><span class="tile white">E</span><span class="name">Elena</span></div>
-            <div class="node away" data-node="g" style="--x:95;--y:90"><span class="tile">L</span><span class="name">Luca</span></div>
+            <div class="node away" data-node="g" style="--x:95;--y:90"><span class="tile green">L</span><span class="name">Luca</span></div>
 
             <div class="qr-pop" style="--x:13;--y:58"><img src="assets/img/invite.svg" alt="" width="64" height="64"></div>
             <div class="flap-pop" data-flaps-for="a" style="--x:13;--y:58"><span class="flap"><span>🍇</span></span><span class="flap"><span>🚂</span></span><span class="flap"><span>🦊</span></span><span class="flap"><span>⛺</span></span></div>
@@ -276,7 +276,7 @@
                 <li><b>Reazioni e risposte.</b> Un'emoji su un messaggio, o una risposta che lo cita.</li>
               </ul>
             </div>
-            <div class="tour-panel" role="tabpanel" id="panel-receipts" aria-labelledby="tab-receipts" data-shot="receipts" hidden>
+            <div class="tour-panel" role="tabpanel" id="panel-receipts" aria-labelledby="tab-receipts" data-shot="receipts">
               <h3>Sai chi l'ha ricevuto</h3>
               <ul>
                 <li><b>“2/3” e la spia ambra.</b> Il conto dice a quanti è arrivato il messaggio; quando tutti l'hanno letto si accende la spia.</li>
@@ -284,14 +284,14 @@
                 <li><b>Elimina per tutti.</b> Sparisce dagli altri telefoni appena la notizia li raggiunge.</li>
               </ul>
             </div>
-            <div class="tour-panel" role="tabpanel" id="panel-rollcall" aria-labelledby="tab-rollcall" data-shot="rollcall" hidden>
+            <div class="tour-panel" role="tabpanel" id="panel-rollcall" aria-labelledby="tab-rollcall" data-shot="rollcall">
               <h3>L'appello del gruppo</h3>
               <ul>
                 <li><b>Un tocco su “Chi c'è?”.</b> La chiamata passa di telefono in telefono e ogni telefono del gruppo risponde da solo.</li>
                 <li><b>Presenti e assenti.</b> Chi è a portata, chi risponde attraverso gli altri e chi manca, con l'ora dell'ultimo contatto.</li>
               </ul>
             </div>
-            <div class="tour-panel" role="tabpanel" id="panel-nearby" aria-labelledby="tab-nearby" data-shot="nearby" hidden>
+            <div class="tour-panel" role="tabpanel" id="panel-nearby" aria-labelledby="tab-nearby" data-shot="nearby">
               <h3>Il radar di chi è intorno</h3>
               <ul>
                 <li><b>A portata o no.</b> Chi del gruppo è vicino, su un radar che si aggiorna da solo.</li>
@@ -299,7 +299,7 @@
                 <li><b>Chi arriva.</b> Una notifica quando qualcuno con Grapevine entra a portata.</li>
               </ul>
             </div>
-            <div class="tour-panel" role="tabpanel" id="panel-chats" aria-labelledby="tab-chats" data-shot="chats" hidden>
+            <div class="tour-panel" role="tabpanel" id="panel-chats" aria-labelledby="tab-chats" data-shot="chats">
               <h3>Tutto il viaggio in una lista</h3>
               <ul>
                 <li><b>Compagni e gruppi.</b> Chi è vicino in cima, i gruppi del viaggio sotto.</li>
@@ -307,7 +307,7 @@
                 <li><b>Silenzio quando serve.</b> Gruppi silenziati, “Non disturbare” e risposte direttamente dalle notifiche o dalle bolle.</li>
               </ul>
             </div>
-            <div class="tour-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" data-shot="settings" hidden>
+            <div class="tour-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" data-shot="settings">
               <h3>Decidi tu quanto consuma</h3>
               <ul>
                 <li><b>Eco, Bilanciata o Veloce.</b> Scegli tra rapidità e autonomia della batteria.</li>
@@ -315,27 +315,30 @@
                 <li><b>Privacy a portata di dito.</b> Conferme di lettura e visibilità ai vicini si spengono con un tocco.</li>
               </ul>
             </div>
-            <button type="button" class="link-btn" data-open-shots>Vedi gli screenshot dello Store</button>
+            <button type="button" class="link-btn" data-open-shots>Vedi i 7 screenshot dello Store</button>
           </div>
         </div>
 
-        <!-- The framed Play Store screenshots, opened in the lightbox -->
-        <ul class="store-shots" hidden>
-          <li data-full="assets/img/shot-1.webp" data-alt="Senza internet: la chat del gruppo anche senza campo"></li>
-          <li data-full="assets/img/shot-2.webp" data-alt="Un gruppo per viaggio: aereo, montagna o concerto"></li>
-          <li data-full="assets/img/shot-3.webp" data-alt="Chi c'è: l'appello, i telefoni rispondono da soli"></li>
-          <li data-full="assets/img/shot-4.webp" data-alt="Consegnato e letto: sai chi ha ricevuto il messaggio"></li>
-          <li data-full="assets/img/shot-5.webp" data-alt="Vicini: chi del gruppo è a portata"></li>
-          <li data-full="assets/img/shot-6.webp" data-alt="Privato: niente server, niente account"></li>
-          <li data-full="assets/img/shot-7.webp" data-alt="Batteria: tre modalità per risparmiarla"></li>
-        </ul>
-        <dialog class="lightbox" id="lightbox" aria-label="Screenshot dello Store">
-          <img src="assets/img/shot-1.webp" alt="" width="720" height="1280">
-          <div class="lb-bar">
-            <button type="button" data-lb-prev aria-label="Screenshot precedente">‹</button>
-            <span class="lb-caption"></span>
-            <button type="button" data-lb-next aria-label="Screenshot successivo">›</button>
-            <button type="button" data-lb-close aria-label="Chiudi">✕</button>
+        <!-- The framed Play Store screenshots, all seven side by side in a dialog (home.js opens it) -->
+        <dialog class="shots-dialog" id="store-shots" aria-labelledby="store-shots-title">
+          <div class="sd-head">
+            <h3 class="label" id="store-shots-title">Screenshot dello Store</h3>
+            <span class="sd-count" data-sd-count>1 / 7</span>
+            <button type="button" class="sd-btn" data-sd-close aria-label="Chiudi">✕</button>
+          </div>
+          <ul class="sd-strip" data-sd-strip tabindex="0" aria-label="Screenshot, scorri di lato">
+            <li><img src="assets/img/shot-1.webp" alt="Senza internet: la chat del gruppo anche senza campo" width="720" height="1280" loading="lazy"></li>
+            <li><img src="assets/img/shot-2.webp" alt="Un gruppo per viaggio: aereo, montagna o concerto" width="720" height="1280" loading="lazy"></li>
+            <li><img src="assets/img/shot-3.webp" alt="Chi c'è: l'appello, i telefoni rispondono da soli" width="720" height="1280" loading="lazy"></li>
+            <li><img src="assets/img/shot-4.webp" alt="Consegnato e letto: sai chi ha ricevuto il messaggio" width="720" height="1280" loading="lazy"></li>
+            <li><img src="assets/img/shot-5.webp" alt="Vicini: chi del gruppo è a portata" width="720" height="1280" loading="lazy"></li>
+            <li><img src="assets/img/shot-6.webp" alt="Privato: niente server, niente account" width="720" height="1280" loading="lazy"></li>
+            <li><img src="assets/img/shot-7.webp" alt="Batteria: tre modalità per risparmiarla" width="720" height="1280" loading="lazy"></li>
+          </ul>
+          <div class="sd-foot">
+            <button type="button" class="sd-btn" data-sd-prev aria-label="Screenshot precedente">‹</button>
+            <div class="sd-dots" data-sd-dots></div>
+            <button type="button" class="sd-btn" data-sd-next aria-label="Screenshot successivo">›</button>
           </div>
         </dialog>
       </div>
@@ -376,7 +379,7 @@
 
           <div class="c-col">
             <span class="label">Sul telefono di Giulia</span>
-            <div class="c-bubble theirs"><span class="who c-green">Tu</span><span data-c-open>Ci vediamo al gate 14</span></div>
+            <div class="c-bubble theirs"><span class="who c-amber">Alex</span><span data-c-open>Ci vediamo al gate 14</span></div>
             <span class="status" data-c-s3>Firma verificata</span>
           </div>
         </div>
@@ -454,7 +457,7 @@
           <div class="section-head sticky">
             <p class="kicker"><span class="idx">05</span><span data-flap>Domande frequenti</span></p>
             <h2 id="faq-title">FAQ</h2>
-            <p>Non trovi la risposta? Scrivi a <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>.</p>
+            <p>Non trovi la risposta? Scrivi a <a href="mailto:zerograpevine@gmail.com">zerograpevine@gmail.com</a>.</p>
           </div>
 
           <div class="faq">
@@ -529,7 +532,7 @@
             <details>
               <summary>Chi c'è dietro Grapevine?</summary>
               <div class="answer">
-                <p>Un progetto indipendente di Fugush. Domande, idee o un problema da segnalare? Scrivi a <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>.</p>
+                <p>Un progetto indipendente di Fugush. Domande, idee o un problema da segnalare? Scrivi a <a href="mailto:zerograpevine@gmail.com">zerograpevine@gmail.com</a>.</p>
               </div>
             </details>
           </div>
@@ -573,7 +576,7 @@
                 </div>
               </li>
             </ol>
-            <p>Resta nel test almeno due settimane: Google lo chiede prima dell'uscita pubblica. E raccontaci cosa funziona e cosa no a <a href="mailto:crifuga.dev@gmail.com?subject=Grapevine%20beta">crifuga.dev@gmail.com</a>.</p>
+            <p>Resta nel test almeno due settimane: Google lo chiede prima dell'uscita pubblica. E raccontaci cosa funziona e cosa no a <a href="mailto:zerograpevine@gmail.com?subject=Grapevine%20beta">zerograpevine@gmail.com</a>.</p>
           </div>
           <div class="stub">
             <span>Volo<b>GV-01</b></span>
@@ -603,7 +606,7 @@
       <p class="copy">
         <span>© 2026 Fugush · Grapevine</span>
         <span>Nessun cookie · nessun tracciamento</span>
-        <a href="mailto:crifuga.dev@gmail.com">crifuga.dev@gmail.com</a>
+        <a href="mailto:zerograpevine@gmail.com">zerograpevine@gmail.com</a>
       </p>
     </div>
   </footer>
