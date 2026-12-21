@@ -353,7 +353,7 @@
           <p>Grapevine non ha server: un messaggio non passa da nessun posto che non sia un telefono del gruppo. Ecco cosa gli succede lungo la strada.</p>
         </div>
 
-        <!-- The journey of one message: written, sealed in the air, opened and verified on arrival -->
+        <!-- The journey of one message: written, sealed in the air, opened on arrival -->
         <div class="cipher" data-cipher>
           <div class="c-col">
             <span class="label">Sul tuo telefono</span>
@@ -368,8 +368,8 @@
               <code data-c-air>9F2C 7A1E 03D4 B86F 5C21 E9A0 47BD</code>
             </div>
             <div class="c-tags">
-              <span class="c-tag" data-c-tag1>Cifrato · ChaCha20-Poly1305</span>
-              <span class="c-tag stamp" data-c-tag2>Firmato · Ed25519</span>
+              <span class="c-tag" data-c-tag1>Cifrato end-to-end</span>
+              <span class="c-tag stamp" data-c-tag2>Solo per il gruppo</span>
             </div>
             <div class="c-outsider">
               <span class="tile">?</span>
@@ -380,7 +380,7 @@
           <div class="c-col">
             <span class="label">Sul telefono di Giulia</span>
             <div class="c-bubble theirs"><span class="who c-amber">Alex</span><span data-c-open>Ci vediamo al gate 14</span></div>
-            <span class="status" data-c-s3>Firma verificata</span>
+            <span class="status" data-c-s3>Ricevuto e aperto</span>
           </div>
         </div>
 
@@ -405,15 +405,15 @@
           <dl class="facts">
             <div>
               <dt>Cifratura end-to-end</dt>
-              <dd>Messaggi, vocali e foto sono cifrati con <span class="tech">ChaCha20-Poly1305</span> e la chiave del gruppo o della chat. Anche chi fa il passaparola è un membro; nessun altro può leggerli.</dd>
+              <dd>Messaggi, vocali e foto sono cifrati end-to-end, anche nei gruppi. Anche chi fa il passaparola è un membro; nessun altro può leggerli.</dd>
             </div>
             <div>
-              <dt>Firme</dt>
-              <dd>Ogni messaggio porta la firma <span class="tech">Ed25519</span> di chi lo scrive: nessuno può spacciarsi per un altro o cambiarne una parola.</dd>
+              <dt>Niente impostori</dt>
+              <dd>Un messaggio arriva così come l'ha scritto chi lo manda: nessuno può spacciarsi per un altro o cambiarne una parola.</dd>
             </div>
             <div>
               <dt>Sul telefono</dt>
-              <dd>La cronologia sta in un database cifrato (<span class="tech">SQLCipher</span>). Le chiavi nascono sul telefono e restano nel suo archivio sicuro.</dd>
+              <dd>Anche la cronologia salvata sul telefono è cifrata, e le chat non finiscono nei backup.</dd>
             </div>
             <div>
               <dt>Nessun server</dt>
@@ -489,7 +489,7 @@
             <details>
               <summary>Chi può leggere i miei messaggi?</summary>
               <div class="answer">
-                <p>Solo i membri del gruppo, o la persona della chat diretta. I messaggi sono cifrati end-to-end e firmati da chi li scrive; passano solo dai telefoni dei membri, e restano cifrati anche nella memoria del telefono.</p>
+                <p>Solo i membri del gruppo, o la persona della chat diretta. I messaggi sono cifrati end-to-end; passano solo dai telefoni dei membri, e restano cifrati anche nella memoria del telefono.</p>
                 <p>Noi non possiamo leggerli: non abbiamo server e non riceviamo niente.</p>
               </div>
             </details>

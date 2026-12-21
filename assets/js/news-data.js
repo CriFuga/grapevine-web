@@ -39,11 +39,11 @@ window.GRAPEVINE_NEWS = [
     date: "2026-12-18",
     title: "Revisione di sicurezza",
     items: [
-      "La cronologia delle chat ora sta in un database cifrato (SQLCipher), con la chiave protetta dall'archivio sicuro del telefono.",
-      "Quando inviti un telefono vicino senza QR, la chiave del gruppo parte solo dopo che hai confermato che le quattro emoji coincidono.",
+      "La cronologia delle chat ora è cifrata anche sul telefono.",
+      "Quando inviti un telefono vicino senza QR, l'invito parte solo dopo che hai confermato che le quattro emoji coincidono.",
       "Le foto si scattano dentro Grapevine: nessun'altra app fotocamera ne tiene una copia. Le foto ricevute vengono controllate prima di essere aperte.",
       "Per accettare una chat o entrare in un gruppo da una notifica serve sbloccare il telefono.",
-      "Al massimo cinque telefoni sconosciuti al minuto possono chiedere una chat o mandare un invito, e un appello troppo vecchio non riceve risposta.",
+      "I telefoni sconosciuti non possono più tempestarti di richieste di chat o di inviti, e un appello troppo vecchio non riceve risposta.",
       "Nella versione per il pubblico i dettagli tecnici di Grapevine restano fuori dal registro di sistema del telefono."
     ],
     tags: ["Sicurezza", "Privacy"]
@@ -53,7 +53,7 @@ window.GRAPEVINE_NEWS = [
     date: "2026-10-12",
     title: "Grapevine per iPhone, in officina",
     items: [
-      "È nata l'app per iPhone: SwiftUI sopra la stessa logica della versione Android, con lo stesso protocollo e la stessa cifratura.",
+      "È nata l'app per iPhone: entra negli stessi gruppi dei telefoni Android e ci parla alla pari.",
       "Vocali, foto che si dissolvono, emoji animate, inviti senza QR e notifiche: le schermate sono costruite con gli stessi pezzi del tabellone.",
       "Non è ancora disponibile: arriverà dopo la versione per Android."
     ],
@@ -123,7 +123,7 @@ window.GRAPEVINE_NEWS = [
     title: "Vocali e conferme di lettura",
     items: [
       "Tieni premuto il microfono per un vocale fino a 30 secondi e lascia per inviarlo; scorri verso l'alto per registrare senza tenere il dito.",
-      "Conferme di lettura cifrate e firmate, con un interruttore nelle Impostazioni per spegnerle.",
+      "Conferme di lettura cifrate, con un interruttore nelle Impostazioni per spegnerle.",
       "Grapevine si riaccende da solo dopo il riavvio del telefono o un aggiornamento dell'app.",
       "Quattro dimensioni per tutta l'interfaccia, da Piccola a XL, e il gesto indietro dal bordo sinistro anche sui telefoni con i tasti.",
       "Le tessere delle persone si illuminano come piccoli pannelli LED."
@@ -163,7 +163,7 @@ window.GRAPEVINE_NEWS = [
     title: "I telefoni si parlano",
     items: [
       "Il primo giorno: i telefoni si trovano via Bluetooth LE e si scambiano messaggi, senza internet.",
-      "Gruppi cifrati end-to-end, con l'invito in un codice QR; ogni messaggio è firmato da chi lo scrive.",
+      "Gruppi cifrati end-to-end, con l'invito in un codice QR.",
       "I messaggi restano sul telefono e una ricevuta conferma la consegna; chi era lontano riceve quelli persi appena torna a portata.",
       "I membri del gruppo si passano messaggi e ricevute: il passaparola che porta un messaggio fino all'altro capo del gruppo.",
       "Grapevine resta acceso a schermo spento, e chi è vicino può scriversi anche in una chat diretta."

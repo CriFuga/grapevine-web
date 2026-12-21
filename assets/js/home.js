@@ -399,7 +399,7 @@
     var senderStatus = root.querySelector("[data-c-s1]");
     var receiverStatus = root.querySelector("[data-c-s3]");
     var cipherTag = root.querySelector("[data-c-tag1]");
-    var signTag = root.querySelector("[data-c-tag2]");
+    var groupTag = root.querySelector("[data-c-tag2]");
     var PLAIN = plainEl.textContent;
     var CIPHER = airEl.textContent;
     var HEX = "0123456789ABCDEF";
@@ -418,9 +418,9 @@
       airEl.textContent = CIPHER;
       openEl.textContent = PLAIN;
       cipherTag.classList.add("show");
-      signTag.classList.add("show");
+      groupTag.classList.add("show");
       status(senderStatus, "Inviato");
-      status(receiverStatus, "Firma verificata");
+      status(receiverStatus, "Ricevuto e aperto");
     }
 
     // Turns `from` into `to` one character at a time, through random hex digits
@@ -449,7 +449,7 @@
       airEl.textContent = "· · ·";
       openEl.textContent = "";
       cipherTag.classList.remove("show");
-      signTag.classList.remove("show");
+      groupTag.classList.remove("show");
       status(senderStatus, "Scrittura", "amber blink");
       status(receiverStatus, "In attesa", "idle");
       root.classList.add("typing");
@@ -464,12 +464,12 @@
       // 2. Sealed in the air: what anyone listening would see
       var sealed = scramble(airEl, CIPHER, t + 200, 26);
       timeline.at(t + 500, function () { root.classList.add("sealed"); });
-      timeline.at(sealed + 200, function () { signTag.classList.add("show"); status(senderStatus, "Inviato"); });
+      timeline.at(sealed + 200, function () { groupTag.classList.add("show"); status(senderStatus, "Inviato"); });
 
-      // 3. Opened and verified on Giulia's phone
-      timeline.at(sealed + 700, function () { status(receiverStatus, "Verifica della firma", "amber blink"); });
+      // 3. Opened on Giulia's phone
+      timeline.at(sealed + 700, function () { status(receiverStatus, "Apertura", "amber blink"); });
       var opened = scramble(openEl, PLAIN, sealed + 700, 22);
-      timeline.at(opened + 250, function () { status(receiverStatus, "Firma verificata"); });
+      timeline.at(opened + 250, function () { status(receiverStatus, "Ricevuto e aperto"); });
 
       timeline.at(opened + 5200, run);
     }

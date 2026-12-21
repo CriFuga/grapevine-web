@@ -48,7 +48,7 @@
 
     <!-- ==================== ITALIANO ==================== -->
     <article class="legal" id="it" lang="it">
-      <p class="updated">Ultimo aggiornamento: 20 dicembre 2026</p>
+      <p class="updated">Ultimo aggiornamento: 21 dicembre 2026</p>
 
       <p class="short"><strong>In breve:</strong> Grapevine non raccoglie dati. Non ha server, non chiede account e non contiene pubblicità, analisi o tracciamenti: l'app per Android non ha nemmeno il permesso di usare internet. I tuoi messaggi viaggiano via Bluetooth direttamente tra i telefoni del gruppo, cifrati end-to-end, e restano solo sui telefoni, in un archivio cifrato.</p>
 
@@ -62,14 +62,14 @@
       <p>Per funzionare, Grapevine salva sul telefono:</p>
       <ul>
         <li>il nome e l'emoji che scegli per farti riconoscere;</li>
-        <li>le tue chiavi crittografiche, create sul telefono e protette dal sistema (Android Keystore, Portachiavi su iPhone);</li>
-        <li>i gruppi, le loro chiavi, i messaggi, i vocali, le foto, le reazioni, le conferme di lettura e le tue impostazioni.</li>
+        <li>le chiavi crittografiche, create sul telefono e protette dal sistema;</li>
+        <li>i gruppi, i messaggi, i vocali, le foto, le reazioni, le conferme di lettura e le tue impostazioni.</li>
       </ul>
-      <p>Tutto questo sta in un database cifrato (SQLCipher) la cui chiave è protetta dal sistema. Le foto scattate da Grapevine restano dentro l'app e non finiscono nella galleria; le foto si aprono una volta sola e poi vengono cancellate.</p>
+      <p>Tutto questo sta in un database cifrato sul telefono. Le foto scattate da Grapevine restano dentro l'app e non finiscono nella galleria; le foto si aprono una volta sola e poi vengono cancellate.</p>
 
       <h2>4. Cosa passa via Bluetooth</h2>
       <ul>
-        <li><strong>Messaggi, vocali, foto, reazioni e conferme</strong> dei gruppi e delle chat dirette sono cifrati end-to-end (ChaCha20-Poly1305) e firmati da chi li scrive (Ed25519). Li possono leggere solo i membri di quel gruppo o di quella chat. Gli altri membri si passano i messaggi a vicenda per farli arrivare a chi è più lontano.</li>
+        <li><strong>Messaggi, vocali, foto, reazioni e conferme</strong> dei gruppi e delle chat dirette sono cifrati end-to-end, anche nei gruppi. Li possono leggere solo i membri di quel gruppo o di quella chat. Gli altri membri si passano i messaggi a vicenda per farli arrivare a chi è più lontano.</li>
         <li><strong>Visibili ai telefoni Grapevine vicini:</strong> il tuo nome e la tua emoji, così chi è nei paraggi può vederti e chiederti una chat. Quando inviti un telefono vicino senza QR, quel telefono vede il nome del gruppo e quante persone ne fanno parte prima di accettare.</li>
         <li>Il segnale Bluetooth che Grapevine trasmette contiene solo l'identificativo del servizio Grapevine: nessun nome del dispositivo.</li>
         <li>Le conferme di lettura si possono spegnere nelle impostazioni.</li>
@@ -108,7 +108,7 @@
 
     <!-- ==================== ENGLISH ==================== -->
     <article class="legal" id="en" lang="en">
-      <p class="updated">Last updated: 20 December 2026</p>
+      <p class="updated">Last updated: 21 December 2026</p>
 
       <p class="short"><strong>The short version:</strong> Grapevine collects no data. It has no servers, asks for no account and contains no ads, analytics or tracking: the Android app does not even have permission to use the internet. Your messages travel over Bluetooth directly between your group's phones, end-to-end encrypted, and stay only on the phones, in an encrypted store.</p>
 
@@ -122,14 +122,14 @@
       <p>To work, Grapevine keeps on your phone:</p>
       <ul>
         <li>the name and emoji you choose to be recognised by;</li>
-        <li>your cryptographic keys, created on the phone and protected by the system (Android Keystore, the iPhone Keychain);</li>
-        <li>your groups, their keys, messages, voice notes, photos, reactions, read receipts and your settings.</li>
+        <li>the cryptographic keys, created on the phone and protected by the system;</li>
+        <li>your groups, messages, voice notes, photos, reactions, read receipts and your settings.</li>
       </ul>
-      <p>All of this sits in an encrypted database (SQLCipher) whose key is protected by the system. Photos taken in Grapevine stay inside the app and never reach the gallery; photos open once and are then deleted.</p>
+      <p>All of this sits in an encrypted database on the phone. Photos taken in Grapevine stay inside the app and never reach the gallery; photos open once and are then deleted.</p>
 
       <h2>4. What goes over Bluetooth</h2>
       <ul>
-        <li><strong>Messages, voice notes, photos, reactions and receipts</strong> of groups and direct chats are end-to-end encrypted (ChaCha20-Poly1305) and signed by their author (Ed25519). Only the members of that group or chat can read them. Members pass messages on to each other so they reach those further away.</li>
+        <li><strong>Messages, voice notes, photos, reactions and receipts</strong> of groups and direct chats are end-to-end encrypted, in groups too. Only the members of that group or chat can read them. Members pass messages on to each other so they reach those further away.</li>
         <li><strong>Visible to Grapevine phones nearby:</strong> your name and emoji, so people around you can see you and ask you for a chat. When you invite a phone nearby without a QR code, that phone sees the group's name and how many people are in it before accepting.</li>
         <li>The Bluetooth signal Grapevine sends carries only the Grapevine service identifier: no device name.</li>
         <li>Read receipts can be turned off in Settings.</li>
