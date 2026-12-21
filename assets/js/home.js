@@ -7,11 +7,66 @@
  *  - the dialog with all seven Play Store screenshots in a scrolling strip.
  * Everything pauses out of view. With reduced motion each explainer shows its final state
  * and changes only when the reader asks.
+ * The same script runs the Italian home (index.html) and the English one (en/index.html):
+ * the words it writes come from TEXT, picked by the page's <html lang>.
  */
 (function () {
   "use strict";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* The words the explainers write while they play, in each language of the site. */
+  var TEXT = {
+    it: {
+      createGroup: "Crea il gruppo",
+      inviteShown: "Invito mostrato",
+      giuliaScans: "Giulia inquadra il codice",
+      inGroup: function (n) { return "Nel gruppo · " + n; },
+      inviteMarco: "Invito a Marco, senza QR",
+      compareCode: "Confrontate il codice",
+      emojiMatch: "Le emoji coincidono",
+      spreadOut: "Il gruppo è sparpagliato",
+      writeGroup: "Scrivi al gruppo",
+      hops: function (n) { return "Salti " + n + "/5"; },
+      wordOfMouth: "Passaparola",
+      reachedAll: "Arrivato a tutti · 5 salti",
+      lucaAway: "Luca è fuori portata",
+      lucaBack: "Luca torna a portata",
+      catchingUp: "Si rimette in pari",
+      caughtUp: "In pari · 12 messaggi",
+      sent: "Inviato",
+      receivedOpened: "Ricevuto e aperto",
+      typing: "Scrittura",
+      waiting: "In attesa",
+      encrypting: "Cifratura",
+      opening: "Apertura"
+    },
+    en: {
+      createGroup: "Create the group",
+      inviteShown: "Invite shown",
+      giuliaScans: "Giulia scans the code",
+      inGroup: function (n) { return "In the group · " + n; },
+      inviteMarco: "Inviting Marco, no QR",
+      compareCode: "Compare the code",
+      emojiMatch: "The emoji match",
+      spreadOut: "The group is spread out",
+      writeGroup: "Write to the group",
+      hops: function (n) { return "Hops " + n + "/5"; },
+      wordOfMouth: "Word of mouth",
+      reachedAll: "Reached everyone · 5 hops",
+      lucaAway: "Luca is out of range",
+      lucaBack: "Luca is back in range",
+      catchingUp: "Catching up",
+      caughtUp: "Caught up · 12 messages",
+      sent: "Sent",
+      receivedOpened: "Received and opened",
+      typing: "Typing",
+      waiting: "Waiting",
+      encrypting: "Encrypting",
+      opening: "Opening"
+    }
+  };
+  var T = document.documentElement.lang === "en" ? TEXT.en : TEXT.it;
 
   /* Calls onEnter when el comes into view and onLeave when it leaves. */
   function whenVisible(el, onEnter, onLeave, threshold) {
@@ -183,19 +238,19 @@
         members(["a"]);
         idle(["b", "c", "d", "e", "f"]);
         setNode("g", "hidden");
-        hud("Crea il gruppo", "amber");
-        timeline.at(500, function () { qr.classList.add("show"); hud("Invito mostrato", "amber"); });
+        hud(T.createGroup, "amber");
+        timeline.at(500, function () { qr.classList.add("show"); hud(T.inviteShown, "amber"); });
         timeline.at(1400, function () {
           setNode("b", "idle target");
           setLine("scan", "on");
-          hud("Giulia inquadra il codice", "amber blink");
+          hud(T.giuliaScans, "amber blink");
         });
         timeline.at(2800, function () {
           setLine("scan", null);
           qr.classList.remove("show");
           setNode("b", "member");
           setLine("ab", "on");
-          hud("Nel gruppo · 2");
+          hud(T.inGroup(2));
         });
         return 3300;
       },
@@ -207,21 +262,21 @@
         idle(["c", "d", "e", "f"]);
         setNode("g", "hidden");
         setLine("ab", "on");
-        hud("Invito a Marco, senza QR", "amber");
+        hud(T.inviteMarco, "amber");
         timeline.at(300, function () { setNode("c", "idle target"); setLine("ac", "pending"); });
         timeline.at(800, function () {
           flapsA.classList.add("show");
           flapsC.classList.add("show");
-          hud("Confrontate il codice", "amber blink");
+          hud(T.compareCode, "amber blink");
           spinFlaps(flapsA, timeline);
-          spinFlaps(flapsC, timeline, function () { hud("Le emoji coincidono"); });
+          spinFlaps(flapsC, timeline, function () { hud(T.emojiMatch); });
         });
         timeline.at(3700, function () {
           flapsA.classList.remove("show");
           flapsC.classList.remove("show");
           setNode("c", "member");
           setLine("ac", "on");
-          hud("Nel gruppo · 3");
+          hud(T.inGroup(3));
         });
         return 4200;
       },
@@ -232,22 +287,22 @@
         members(CHAIN);
         setNode("g", "away");
         ["ab", "bc", "cd", "de", "ef"].forEach(function (id) { setLine(id, "on"); });
-        hud("Il gruppo è sparpagliato", "amber");
-        timeline.at(400, function () { say.classList.add("show"); hud("Scrivi al gruppo", "amber"); });
+        hud(T.spreadOut, "amber");
+        timeline.at(400, function () { say.classList.add("show"); hud(T.writeGroup, "amber"); });
         timeline.at(1500, function () {
           say.classList.remove("show");
           dot.classList.add("show");
-          count("Salti 0/5");
-          hud("Passaparola", "amber blink");
+          count(T.hops(0));
+          hud(T.wordOfMouth, "amber blink");
         });
         CHAIN.slice(1).forEach(function (id, i) {
           var start = 1500 + (i + 1) * 800;
           timeline.at(start, function () { placeDot(id); });
-          timeline.at(start + 560, function () { flash(id); count("Salti " + (i + 1) + "/5"); });
+          timeline.at(start + 560, function () { flash(id); count(T.hops(i + 1)); });
         });
         var arrived = 1500 + 5 * 800 + 700;
-        timeline.at(arrived, function () { dot.classList.remove("show"); hud("Arrivato a tutti · 5 salti"); });
-        timeline.at(arrived + 1300, function () { hud("Luca è fuori portata", "idle"); });
+        timeline.at(arrived, function () { dot.classList.remove("show"); hud(T.reachedAll); });
+        timeline.at(arrived + 1300, function () { hud(T.lucaAway, "idle"); });
         return arrived + 1500;
       },
 
@@ -257,12 +312,12 @@
         members(CHAIN);
         setNode("g", "away");
         ["ab", "bc", "cd", "de", "ef"].forEach(function (id) { setLine(id, "on"); });
-        hud("Luca è fuori portata", "idle");
-        timeline.at(500, function () { moveLuca(LUCA_NEAR); hud("Luca torna a portata", "amber blink"); });
+        hud(T.lucaAway, "idle");
+        timeline.at(500, function () { moveLuca(LUCA_NEAR); hud(T.lucaBack, "amber blink"); });
         timeline.at(1600, function () {
           setNode("g", "idle target");
           setLine("eg", "on");
-          hud("Si rimette in pari", "amber blink");
+          hud(T.catchingUp, "amber blink");
           count("0/12");
         });
         for (var k = 0; k < 6; k++) {
@@ -273,7 +328,7 @@
         for (var j = 1; j <= 12; j++) {
           (function (j) { timeline.at(1800 + j * 120, function () { count(j + "/12"); }); })(j);
         }
-        timeline.at(3400, function () { setNode("g", "member"); hud("In pari · 12 messaggi"); });
+        timeline.at(3400, function () { setNode("g", "member"); hud(T.caughtUp); });
         return 4000;
       }
     };
@@ -419,8 +474,8 @@
       openEl.textContent = PLAIN;
       cipherTag.classList.add("show");
       groupTag.classList.add("show");
-      status(senderStatus, "Inviato");
-      status(receiverStatus, "Ricevuto e aperto");
+      status(senderStatus, T.sent);
+      status(receiverStatus, T.receivedOpened);
     }
 
     // Turns `from` into `to` one character at a time, through random hex digits
@@ -450,8 +505,8 @@
       openEl.textContent = "";
       cipherTag.classList.remove("show");
       groupTag.classList.remove("show");
-      status(senderStatus, "Scrittura", "amber blink");
-      status(receiverStatus, "In attesa", "idle");
+      status(senderStatus, T.typing, "amber blink");
+      status(receiverStatus, T.waiting, "idle");
       root.classList.add("typing");
 
       // 1. Written in clear on your phone
@@ -459,17 +514,17 @@
         (function (k) { timeline.at(300 + k * 45, function () { plainEl.textContent = PLAIN.slice(0, k); }); })(k);
       }
       var t = 300 + PLAIN.length * 45 + 400;
-      timeline.at(t, function () { root.classList.remove("typing"); status(senderStatus, "Cifratura", "amber blink"); cipherTag.classList.add("show"); });
+      timeline.at(t, function () { root.classList.remove("typing"); status(senderStatus, T.encrypting, "amber blink"); cipherTag.classList.add("show"); });
 
       // 2. Sealed in the air: what anyone listening would see
       var sealed = scramble(airEl, CIPHER, t + 200, 26);
       timeline.at(t + 500, function () { root.classList.add("sealed"); });
-      timeline.at(sealed + 200, function () { groupTag.classList.add("show"); status(senderStatus, "Inviato"); });
+      timeline.at(sealed + 200, function () { groupTag.classList.add("show"); status(senderStatus, T.sent); });
 
       // 3. Opened on Giulia's phone
-      timeline.at(sealed + 700, function () { status(receiverStatus, "Apertura", "amber blink"); });
+      timeline.at(sealed + 700, function () { status(receiverStatus, T.opening, "amber blink"); });
       var opened = scramble(openEl, PLAIN, sealed + 700, 22);
-      timeline.at(opened + 250, function () { status(receiverStatus, "Ricevuto e aperto"); });
+      timeline.at(opened + 250, function () { status(receiverStatus, T.receivedOpened); });
 
       timeline.at(opened + 5200, run);
     }

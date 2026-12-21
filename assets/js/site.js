@@ -8,6 +8,7 @@
   "use strict";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var english = document.documentElement.lang === "en";
 
   /* ---------- Download and beta links, from config.js ---------- */
   function isReady(url) {
@@ -50,7 +51,8 @@
 
     function setOpen(open) {
       button.setAttribute("aria-expanded", String(open));
-      button.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+      var label = english ? (open ? "Close the menu" : "Open the menu") : (open ? "Chiudi il menu" : "Apri il menu");
+      button.setAttribute("aria-label", label);
       nav.classList.toggle("open", open);
     }
 

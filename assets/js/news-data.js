@@ -7,17 +7,20 @@
  * Fields of an entry:
  *   build -> version code of the Android app: the number of commits on main
  *            (`git -C ~/src/grapevine rev-list --count main`)
- *   date  -> ISO date, "YYYY-MM-DD" (shown in Italian, e.g. "18 dicembre 2026")
+ *   date  -> ISO date, "YYYY-MM-DD" (shown in the page's language: "18 dicembre 2026", "18 December 2026")
  *   title -> headline, written for people who use the app
  *   items -> what changed, one sentence or two each
  *   tags  -> short labels (optional)
+ *   en    -> the same title, items and tags in English, for en/news.html and the
+ *            English home (an entry without it shows its Italian texts there)
  *
  * The milestones below were grouped from the real history of the repository,
  * from the first commit (1 October 2026) to build 352 (18 December 2026).
  */
 window.GRAPEVINE_RELEASE = {
   version: "0.1.0",   // versionName of the Android app
-  stage: "Beta chiusa in preparazione"
+  stage: "Beta chiusa aperta su Google Play",
+  en: { stage: "Closed beta open on Google Play" }
 };
 
 window.GRAPEVINE_NEWS = [
@@ -32,7 +35,18 @@ window.GRAPEVINE_NEWS = [
       "Ogni telefono compare solo con il nome scelto. Due persone con lo stesso nome si riconoscono dalla tessera, e per gli inviti c'è il codice di sicurezza.",
       "Tolto “Condividi Grapevine”, che passava il file dell'app da un telefono all'altro: Grapevine si installerà da Google Play."
     ],
-    tags: ["Interfaccia", "Notifiche"]
+    tags: ["Interfaccia", "Notifiche"],
+    en: {
+      title: "Confirmations on the board and chats in bubbles",
+      items: [
+        "Before you leave a group, delete a chat, delete a message for everyone or use “Delete everything”, Grapevine asks for confirmation on a board panel: a red light says who loses what, “THIS PHONE”, “BOTH PHONES” or “EVERY PHONE”.",
+        "For a moment the red button does not respond: a double tap deletes nothing by mistake.",
+        "On Android 11 and later a chat can open as a bubble from its notification: you reply without leaving the app you are using.",
+        "Every phone appears only with its chosen name. Two people with the same name can be told apart by their tile, and for invites there is the verification code.",
+        "Removed “Share Grapevine”, which passed the app's file from one phone to another: Grapevine will be installed from Google Play."
+      ],
+      tags: ["Interface", "Notifications"]
+    }
   },
   {
     build: 345,
@@ -46,7 +60,19 @@ window.GRAPEVINE_NEWS = [
       "I telefoni sconosciuti non possono più tempestarti di richieste di chat o di inviti, e un appello troppo vecchio non riceve risposta.",
       "Nella versione per il pubblico i dettagli tecnici di Grapevine restano fuori dal registro di sistema del telefono."
     ],
-    tags: ["Sicurezza", "Privacy"]
+    tags: ["Sicurezza", "Privacy"],
+    en: {
+      title: "Security review",
+      items: [
+        "Chat history is now encrypted on the phone too.",
+        "When you invite a nearby phone without a QR, the invite leaves only after you have confirmed that the four emoji match.",
+        "Photos are taken inside Grapevine: no other camera app keeps a copy. Received photos are checked before they are opened.",
+        "To accept a chat or join a group from a notification, you need to unlock the phone.",
+        "Unknown phones can no longer flood you with chat requests or invites, and a roll call that is too old gets no answer.",
+        "In the public version, Grapevine's technical details stay out of the phone's system log."
+      ],
+      tags: ["Security", "Privacy"]
+    }
   },
   {
     build: 334,
@@ -57,7 +83,16 @@ window.GRAPEVINE_NEWS = [
       "Vocali, foto che si dissolvono, emoji animate, inviti senza QR e notifiche: le schermate sono costruite con gli stessi pezzi del tabellone.",
       "Non è ancora disponibile: arriverà dopo la versione per Android."
     ],
-    tags: ["iPhone"]
+    tags: ["iPhone"],
+    en: {
+      title: "Grapevine for iPhone, in the workshop",
+      items: [
+        "The iPhone app is born: it joins the same groups as Android phones and talks to them as an equal.",
+        "Voice notes, photos that dissolve, animated emoji, invites without QR and notifications: the screens are built from the same pieces of the board.",
+        "It is not available yet: it will come after the Android version."
+      ],
+      tags: ["iPhone"]
+    }
   },
   {
     build: 306,
@@ -69,7 +104,17 @@ window.GRAPEVINE_NEWS = [
       "L'invito viaggia sigillato per quel telefono soltanto. Prima di accettare, chi lo riceve vede il nome del gruppo e quante persone ne fanno parte.",
       "Le notifiche delle richieste e di chi arriva a portata seguono la scelta degli avvisi."
     ],
-    tags: ["Gruppi", "Inviti"]
+    tags: ["Gruppi", "Inviti"],
+    en: {
+      title: "Invites without QR",
+      items: [
+        "Whoever is already in the group can invite nearby phones directly, from the invite card or from Nearby, without showing the code.",
+        "Four emoji appear on both screens, on flaps that turn like a departures board: if they match, you are in.",
+        "The invite travels sealed for that phone alone. Before accepting, whoever receives it sees the group's name and how many people are in it.",
+        "The notifications for requests and for people coming into range follow your choice of alerts."
+      ],
+      tags: ["Groups", "Invites"]
+    }
   },
   {
     build: 236,
@@ -81,7 +126,17 @@ window.GRAPEVINE_NEWS = [
       "Il registro di diagnostica nelle Impostazioni dice di più: versione, modello del telefono e come si è chiusa l'app l'ultima volta.",
       "Il numero di build ora conta i passi del progetto, così sale sempre."
     ],
-    tags: ["Prestazioni", "Stabilità"]
+    tags: ["Prestazioni", "Stabilità"],
+    en: {
+      title: "Lighter, more stable",
+      items: [
+        "A review of all the code: dozens of fixes, screens that reload only when something changes, tidier notifications.",
+        "Photos and voice notes travel at a controlled pace, each person in their own lane, without clogging the links; meanwhile the search for nearby phones gets gentler.",
+        "The diagnostics log in Settings says more: version, phone model and how the app closed last time.",
+        "The build number now counts the project's steps, so it always goes up."
+      ],
+      tags: ["Performance", "Stability"]
+    }
   },
   {
     build: 195,
@@ -92,7 +147,16 @@ window.GRAPEVINE_NEWS = [
       "Ogni foto si apre una volta sola: quando la chiudi si dissolve in polvere e non lascia traccia.",
       "Prima di aprirla si vede un'anteprima sfocata. Chi l'ha mandata la vede nitida finché tutto il gruppo l'ha aperta, poi sparisce anche dal suo telefono."
     ],
-    tags: ["Foto"]
+    tags: ["Foto"],
+    en: {
+      title: "Photos you see once",
+      items: [
+        "You can send photos, from the camera or from the gallery.",
+        "Each photo opens only once: when you close it, it dissolves into dust and leaves no trace.",
+        "Before opening it you see a blurred preview. The sender sees it sharp until the whole group has opened it, then it goes from their phone too."
+      ],
+      tags: ["Photos"]
+    }
   },
   {
     build: 156,
@@ -103,7 +167,16 @@ window.GRAPEVINE_NEWS = [
       "Si vede chi è presente a portata, chi risponde attraverso gli altri e chi non risponde, con l'ora dell'ultimo contatto.",
       "L'appello parte anche dal pulsante radar del gruppo."
     ],
-    tags: ["Gruppi"]
+    tags: ["Gruppi"],
+    en: {
+      title: "Who's here?",
+      items: [
+        "The group's roll call: you tap “Who's here?” and the call passes from one phone to the next; every phone in the group that hears it answers by itself.",
+        "You see who is here in range, who answers through the others and who does not answer, with the time of the last contact.",
+        "The roll call also starts from the group's radar button."
+      ],
+      tags: ["Groups"]
+    }
   },
   {
     build: 151,
@@ -115,7 +188,17 @@ window.GRAPEVINE_NEWS = [
       "Le conversazioni lunghe si sfogliano all'indietro oltre gli ultimi 300 messaggi.",
       "Le emoji del codice di sicurezza hanno il nome nella lingua del telefono."
     ],
-    tags: ["Chat", "Notifiche"]
+    tags: ["Chat", "Notifiche"],
+    en: {
+      title: "Search, and know who's arriving",
+      items: [
+        "You can search the messages of a chat: upper case and accents don't matter, and the words found light up in amber.",
+        "A notification tells you when someone with Grapevine comes into range.",
+        "Long conversations can be scrolled back beyond the last 300 messages.",
+        "The emoji of the verification code have their names in the phone's language."
+      ],
+      tags: ["Chat", "Notifications"]
+    }
   },
   {
     build: 139,
@@ -128,7 +211,18 @@ window.GRAPEVINE_NEWS = [
       "Quattro dimensioni per tutta l'interfaccia, da Piccola a XL, e il gesto indietro dal bordo sinistro anche sui telefoni con i tasti.",
       "Le tessere delle persone si illuminano come piccoli pannelli LED."
     ],
-    tags: ["Vocali", "Privacy"]
+    tags: ["Vocali", "Privacy"],
+    en: {
+      title: "Voice notes and read receipts",
+      items: [
+        "Hold the microphone for a voice note of up to 30 seconds and let go to send it; slide up to record without keeping your finger down.",
+        "Encrypted read receipts, with a switch in Settings to turn them off.",
+        "Grapevine turns itself back on after the phone restarts or the app updates.",
+        "Four sizes for the whole interface, from Small to XL, and the back gesture from the left edge even on phones with buttons.",
+        "People's tiles light up like small LED panels."
+      ],
+      tags: ["Voice notes", "Privacy"]
+    }
   },
   {
     build: 117,
@@ -142,7 +236,19 @@ window.GRAPEVINE_NEWS = [
       "Ognuno ha la sua emoji sulla tessera, il QR si inquadra anche senza i servizi Google e Grapevine si accende dalle Impostazioni rapide.",
       "“Non disturbare” per il viaggio, la scelta di come suonano le notifiche e le notifiche nascoste a telefono bloccato."
     ],
-    tags: ["Chat", "Impostazioni"]
+    tags: ["Chat", "Impostazioni"],
+    en: {
+      title: "Replies, reactions and Italian",
+      items: [
+        "Reply to a message by quoting it, or react with an emoji.",
+        "Delete a message for everyone, leave a group letting the others know, delete a direct chat on both phones.",
+        "“Delete everything” in Settings erases it all, after telling the phones in range.",
+        "Grapevine speaks Italian, with a choice of language in Settings.",
+        "Everyone has their own emoji on their tile, the QR can be scanned even without Google services, and Grapevine turns on from Quick Settings.",
+        "“Do not disturb” for the trip, a choice of how notifications sound, and notifications hidden while the phone is locked."
+      ],
+      tags: ["Chat", "Settings"]
+    }
   },
   {
     build: 76,
@@ -155,7 +261,18 @@ window.GRAPEVINE_NEWS = [
       "Una pressione lunga su un messaggio lo copia e mostra chi l'ha ricevuto; le chat si possono silenziare; dalla notifica si risponde o si segna come letto.",
       "La radio ha tre modalità, Eco, Bilanciata e Veloce, per scegliere tra rapidità e batteria."
     ],
-    tags: ["Interfaccia"]
+    tags: ["Interfaccia"],
+    en: {
+      title: "The board",
+      items: [
+        "The real interface arrives, looking like a departures board at night: black, a grid of dots, amber LED titles.",
+        "Boarding passes for the profile, invites and chat requests; the verification code arrives on turning flaps.",
+        "Big animated emoji and a three-step welcome, with name and tile.",
+        "A long press on a message copies it and shows who received it; chats can be muted; from the notification you can reply or mark as read.",
+        "The radio has three modes, Saver, Balanced and Fast, to choose between speed and battery."
+      ],
+      tags: ["Interface"]
+    }
   },
   {
     build: 12,
@@ -168,6 +285,17 @@ window.GRAPEVINE_NEWS = [
       "I membri del gruppo si passano messaggi e ricevute: il passaparola che porta un messaggio fino all'altro capo del gruppo.",
       "Grapevine resta acceso a schermo spento, e chi è vicino può scriversi anche in una chat diretta."
     ],
-    tags: ["Protocollo"]
+    tags: ["Protocollo"],
+    en: {
+      title: "The phones talk to each other",
+      items: [
+        "Day one: phones find each other over Bluetooth LE and exchange messages, without internet.",
+        "End-to-end encrypted groups, with the invite in a QR code.",
+        "Messages stay on the phone and a receipt confirms delivery; whoever was far away receives the ones they missed as soon as they are back in range.",
+        "Group members pass messages and receipts to each other: the word of mouth that carries a message to the far end of the group.",
+        "Grapevine stays on with the screen off, and people nearby can also write to each other in a direct chat."
+      ],
+      tags: ["Protocol"]
+    }
   }
 ];

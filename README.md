@@ -9,8 +9,8 @@ all in this folder (no analytics, no Google Fonts, no CDN). The privacy story of
 it that way. The look follows the app's board design (`~/src/grapevine/docs/DESIGN.md`): OLED black, dot grid,
 amber LED titles, boarding passes, JetBrains Mono for labels and Geist for text, no blue or purple.
 
-Site text is Italian (the audience is Italian, gender-neutral wording); the privacy and data-deletion pages are
-in Italian and English. Code, comments and this README are in English.
+Site text is Italian first (the audience is Italian, gender-neutral wording), and every page has its English twin
+under `en/`. Code, comments and this README are in English.
 
 ## Structure
 
@@ -18,9 +18,14 @@ in Italian and English. Code, comments and this README are in English.
 grapevine-web/
 ├── index.html          Home: hero, how it works (animated scene), feature tour, security explainer, news, FAQ, beta
 ├── news.html           Devlog / release notes, rendered from assets/js/news-data.js
-├── privacy.html        Privacy policy (IT + EN). Google Play links to this file: keep its name
-├── delete-data.html    How to delete the data (IT + EN): everything is on the phone, no accounts exist
+├── privacy.html        Privacy policy (IT). Google Play links to this file: keep its name; #en opens en/privacy.html
+├── delete-data.html    How to delete the data (IT): everything is on the phone; #en opens en/delete-data.html
 ├── 404.html            "Volo cancellato" page, served by GitHub Pages for missing paths
+├── en/
+│   ├── index.html      The home in English: same sections and scripts, English section ids (#how-it-works…)
+│   ├── news.html       The devlog in English, from the `en` texts of news-data.js
+│   ├── privacy.html    The privacy policy in English
+│   └── delete-data.html  How to delete the data, in English
 ├── .nojekyll           Tells GitHub Pages to serve the files as they are
 └── assets/
     ├── css/style.css   All the styling (tokens from androidApp ui/theme/Theme.kt)
@@ -30,13 +35,16 @@ grapevine-web/
     │   ├── news.js       Renders the devlog (News page and the latest entry on the home)
     │   ├── site.js       Every page: menu, link config, split-flap titles
     │   └── home.js       Home only: hero chat, how-it-works scene, feature tour, cipher explainer, Store screenshots dialog
+    │                     (the words they write come from tables keyed by <html lang>: "it" or "en")
     ├── fonts/          Geist and JetBrains Mono (TTF) with their OFL licenses
     └── img/
         ├── icon.svg, icon-512.png, icon-192.png, favicon.png   App icon
         ├── cover.png       Social preview (the Play feature graphic, 1024×500)
         ├── invite.svg      Decorative invite pattern of "how it works" (not a real QR code)
         ├── screen-*.webp   Raw app screens shown in the feature tour, 600×1252
-        └── shot-1..7.webp  Framed Play Store screenshots (dialog under the tour), 720×1280
+        ├── shot-1..7.webp  Framed Play Store screenshots (dialog under the tour), 720×1280
+        └── en/             The same screens and screenshots with the app in English, for en/index.html
+                            (from ~/src/grapevine/promo: public/play-en and the PlayShotEn-N stills)
 ```
 
 ## Local preview
@@ -72,10 +80,20 @@ Edit `assets/js/news-data.js`: copy the top object of `GRAPEVINE_NEWS`, put it f
 
 - `build`: the Android version code, i.e. the number of commits on `main`:
   `git -C ~/src/grapevine rev-list --count main`
-- `date`: ISO date (`"2026-12-18"`), shown in Italian
+- `date`: ISO date (`"2026-12-18"`), shown in the page's language
 - `title`, `items`, `tags`: written for people who use the app, not for developers
+- `en`: the same `title`, `items` and `tags` in English, for the English pages (without it they show the Italian)
 
-`GRAPEVINE_RELEASE` at the top holds the version name (`0.1.0`) and the stage line shown on the News page.
+`GRAPEVINE_RELEASE` at the top holds the version name (`0.1.0`) and the stage line shown on the News page
+(`en.stage` is its English).
+
+## Two languages
+
+Every Italian page links to its English twin from the IT / EN switch in the header, and the other way round;
+both carry `hreflang` alternates. When a text changes on a page, change its twin under `en/` too, and the `en`
+strings in `home.js` or `news.js` when the change is there. The pages under `en/` reach the shared files with
+`../` (`../assets/…`). `privacy.html#en` and `delete-data.html#en`, the old links to the English half of those
+pages, open the English page.
 The seeded entries group the real history of the repository, from the first commit (1 October 2026, build 12)
 to build 352 (18 December 2026).
 
