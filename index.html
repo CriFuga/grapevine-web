@@ -302,7 +302,7 @@
             <div class="tour-panel" role="tabpanel" id="panel-nearby" aria-labelledby="tab-nearby" data-shot="nearby">
               <h3>Il radar di chi è intorno</h3>
               <ul>
-                <li><b>A portata o no.</b> Chi del gruppo è vicino, su un radar che si aggiorna da solo.</li>
+                <li><b>A portata o no.</b> Chi del gruppo è vicino, con le tacche del segnale, su un radar che si aggiorna da solo.</li>
                 <li><b>Chat dirette senza codice.</b> Tocchi un telefono vicino, confrontate quattro emoji e l'altra persona accetta.</li>
                 <li><b>Chi arriva.</b> Una notifica quando qualcuno con Grapevine entra a portata.</li>
               </ul>
@@ -321,10 +321,43 @@
                 <li><b>Eco, Bilanciata o Veloce.</b> Scegli tra rapidità e autonomia della batteria.</li>
                 <li><b>Sempre in ascolto.</b> Funziona a schermo spento, si riaccende dopo un riavvio e si accende dalle Impostazioni rapide.</li>
                 <li><b>Privacy a portata di dito.</b> Conferme di lettura e visibilità ai vicini si spengono con un tocco.</li>
+                <li><b>Sistema, Scuro, Antracite o Chiaro.</b> Quattro aspetti per il tabellone; lo Scuro consuma meno sugli schermi OLED.</li>
               </ul>
             </div>
             <button type="button" class="link-btn" data-open-shots>Vedi i 7 screenshot dello Store</button>
           </div>
+        </div>
+
+        <!-- Two more ways to find each other, beside the roll call and the radar. The drawings are decorative,
+             in the board's look: not screenshots (the tour has none of these screens yet). -->
+        <div class="ways">
+          <article class="card way">
+            <div class="way-art" aria-hidden="true">
+              <div class="meet-strip"><span class="light"></span><span class="place">Uscita B</span><span class="when">18:30 · Tra 12 min</span></div>
+              <div class="meet-keys"><span class="on">Arrivo</span><span>Sono qui</span><span>Non ce la faccio</span></div>
+            </div>
+            <p class="label">Punto d'incontro</p>
+            <h3>Dove e quando ritrovarsi</h3>
+            <ul>
+              <li><b>Luogo e ora in cima alla chat.</b> Scrivi il posto, per esempio “Uscita B”, e scegli l'ora. Tutti lo vedono in cima, nel gruppo o nella chat diretta; nessuna posizione viaggia, solo quello che scrivi.</li>
+              <li><b>Arrivo, Sono qui, Non ce la faccio.</b> Ognuno risponde con un tocco e sulla scheda si vede chi arriva e chi no.</li>
+              <li><b>Il promemoria e l'appello.</b> Dieci minuti prima arriva un promemoria; da un quarto d'ora prima, con la chat aperta, la scheda fa l'appello da sola e mostra chi è già a portata.</li>
+            </ul>
+          </article>
+          <article class="card way">
+            <div class="way-art" aria-hidden="true">
+              <span class="status">Segnale ricevuto ora</span>
+              <div class="gauge"><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i class="on" style="--n:4"></i><i class="on" style="--n:5"></i><i class="on" style="--n:6"></i><i class="on new" style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i></div>
+              <span class="trend">↑ Ti avvicini</span>
+            </div>
+            <p class="label">Trova</p>
+            <h3>Ti avvicini o ti allontani?</h3>
+            <ul>
+              <li><b>Il segnale dal vivo.</b> Scegli un compagno di viaggio e segui quanto forte arriva il segnale del suo telefono, su dieci colonne di LED.</li>
+              <li><b>“Ti avvicini” o “Ti allontani”.</b> Niente metri e niente direzione: il segnale dice solo se ti avvicini. Tieni il telefono davanti a te e girati piano, perché il corpo blocca il segnale.</li>
+              <li><b>Solo tra compagni.</b> Si apre dai membri del gruppo, da “Chi c'è?”, dai Vicini o da una chat diretta, e trova solo chi è nei tuoi gruppi o nelle tue chat.</li>
+            </ul>
+          </article>
         </div>
 
         <!-- The framed Play Store screenshots, all seven side by side in a dialog (home.js opens it) -->
@@ -517,6 +550,7 @@
               <summary>Perché su Android 10 e 11 chiede la posizione?</summary>
               <div class="answer">
                 <p>Su quelle versioni Android chiede il permesso di posizione a qualsiasi app che cerca dispositivi Bluetooth. Grapevine non legge mai la tua posizione. Da Android 12 basta il permesso “Dispositivi nelle vicinanze”.</p>
+                <p>Non la usano nemmeno Trova e il punto d'incontro: Trova misura solo il segnale Bluetooth di un compagno, e il luogo dell'incontro è quello che scrivi.</p>
               </div>
             </details>
             <details>

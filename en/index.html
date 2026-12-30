@@ -302,7 +302,7 @@
             <div class="tour-panel" role="tabpanel" id="panel-nearby" aria-labelledby="tab-nearby" data-shot="nearby">
               <h3>The radar of who is around</h3>
               <ul>
-                <li><b>In range or not.</b> Who in the group is nearby, on a radar that updates by itself.</li>
+                <li><b>In range or not.</b> Who in the group is nearby, with their signal bars, on a radar that updates by itself.</li>
                 <li><b>Direct chats without a code.</b> You tap a nearby phone, you compare four emoji and the other person accepts.</li>
                 <li><b>Who's arriving.</b> A notification when someone with Grapevine comes into range.</li>
               </ul>
@@ -321,10 +321,43 @@
                 <li><b>Saver, Balanced or Fast.</b> Choose between speed and battery life.</li>
                 <li><b>Always listening.</b> It works with the screen off, turns back on after a restart and switches on from Quick Settings.</li>
                 <li><b>Privacy at your fingertips.</b> Read receipts and visibility to nearby phones switch off with a tap.</li>
+                <li><b>System, Dark, Anthracite or Light.</b> Four looks for the board; Dark uses less battery on OLED screens.</li>
               </ul>
             </div>
             <button type="button" class="link-btn" data-open-shots>See the 7 Store screenshots</button>
           </div>
+        </div>
+
+        <!-- Two more ways to find each other, beside the roll call and the radar. The drawings are decorative,
+             in the board's look: not screenshots (the tour has none of these screens yet). -->
+        <div class="ways">
+          <article class="card way">
+            <div class="way-art" aria-hidden="true">
+              <div class="meet-strip"><span class="light"></span><span class="place">Exit B</span><span class="when">18:30 · In 12 min</span></div>
+              <div class="meet-keys"><span class="on">On my way</span><span>I'm here</span><span>Can't make it</span></div>
+            </div>
+            <p class="label">Meeting point</p>
+            <h3>Where and when to meet</h3>
+            <ul>
+              <li><b>Place and time at the top of the chat.</b> Write the place, say “Exit B”, and pick the time. Everyone sees it at the top, in the group or the direct chat; no location travels, only what you write.</li>
+              <li><b>On my way, I'm here, Can't make it.</b> Everyone answers with a tap, and the card shows who is coming and who is not.</li>
+              <li><b>The reminder and the roll call.</b> A reminder comes ten minutes before; from a quarter of an hour before, with the chat open, the card calls the roll by itself and shows who is already in range.</li>
+            </ul>
+          </article>
+          <article class="card way">
+            <div class="way-art" aria-hidden="true">
+              <span class="status">Signal heard now</span>
+              <div class="gauge"><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i class="on" style="--n:4"></i><i class="on" style="--n:5"></i><i class="on" style="--n:6"></i><i class="on new" style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i></div>
+              <span class="trend">↑ Getting closer</span>
+            </div>
+            <p class="label">Find</p>
+            <h3>Getting closer or further?</h3>
+            <ul>
+              <li><b>The signal, live.</b> Pick a travel companion and follow how strongly their phone's signal arrives, on ten columns of LEDs.</li>
+              <li><b>“Getting closer” or “Getting further”.</b> No metres and no direction: the signal only says whether you are getting closer. Hold the phone in front of you and turn slowly, because your body blocks the signal.</li>
+              <li><b>Only between companions.</b> It opens from the group's members, “Who's here?”, Nearby or a direct chat, and finds only people in your groups or chats.</li>
+            </ul>
+          </article>
         </div>
 
         <!-- The framed Play Store screenshots, all seven side by side in a dialog (home.js opens it) -->
@@ -517,6 +550,7 @@
               <summary>Why does it ask for location on Android 10 and 11?</summary>
               <div class="answer">
                 <p>On those versions, Android asks for the location permission for any app that looks for Bluetooth devices. Grapevine never reads your location. From Android 12 on, the “Nearby devices” permission is enough.</p>
+                <p>Find and meeting points don't use it either: Find only measures a companion's Bluetooth signal, and the meeting place is what you write.</p>
               </div>
             </details>
             <details>

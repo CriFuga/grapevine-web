@@ -54,7 +54,7 @@
     </section>
 
     <article class="legal" id="en">
-      <p class="updated">Last updated: 21 December 2026</p>
+      <p class="updated">Last updated: 30 December 2026</p>
 
       <p class="short"><strong>The short version:</strong> Grapevine collects no data. It has no servers, asks for no account and contains no ads, analytics or tracking: the Android app does not even have permission to use the internet. Your messages travel over Bluetooth directly between your group's phones, end-to-end encrypted, and stay only on the phones, in an encrypted store.</p>
 
@@ -69,21 +69,22 @@
       <ul>
         <li>the name and emoji you choose to be recognised by;</li>
         <li>the cryptographic keys, created on the phone and protected by the system;</li>
-        <li>your groups, messages, voice notes, photos, reactions, read receipts and your settings.</li>
+        <li>your groups, messages, voice notes, photos, reactions, meeting points, read receipts and your settings.</li>
       </ul>
       <p>All of this sits in an encrypted database on the phone. Photos taken in Grapevine stay inside the app and never reach the gallery; photos open once and are then deleted.</p>
 
       <h2>4. What goes over Bluetooth</h2>
       <ul>
-        <li><strong>Messages, voice notes, photos, reactions and receipts</strong> of groups and direct chats are end-to-end encrypted, in groups too. Only the members of that group or chat can read them. Members pass messages on to each other so they reach those further away.</li>
+        <li><strong>Messages, voice notes, photos, reactions, meeting points and receipts</strong> of groups and direct chats are end-to-end encrypted, in groups too. Only the members of that group or chat can read them. Members pass messages on to each other so they reach those further away.</li>
         <li><strong>Visible to Grapevine phones nearby:</strong> your name and emoji, so people around you can see you and ask you for a chat. When you invite a phone nearby without a QR code, that phone sees the group's name and how many people are in it before accepting.</li>
+        <li><strong>Signal strength:</strong> each phone tells the phones it is linked to how many bars it hears them with, for the bars in Nearby. While you use “Find” on a companion, your two phones also exchange the measured strength between them. The signal does not say where you are or how far away.</li>
         <li>The Bluetooth signal Grapevine sends carries only the Grapevine service identifier: no device name.</li>
         <li>Read receipts can be turned off in Settings.</li>
       </ul>
 
       <h2>5. Permissions</h2>
       <ul>
-        <li><strong>Nearby devices (Bluetooth):</strong> to find phones nearby and exchange messages. Grapevine never uses Bluetooth to work out where you are. On Android 10 and 11 the system requires the location permission to scan for Bluetooth devices: Grapevine never reads your location.</li>
+        <li><strong>Nearby devices (Bluetooth):</strong> to find phones nearby and exchange messages. Grapevine never uses Bluetooth to work out where you are: “Find” only uses a companion's signal strength to tell you whether you are getting closer. On Android 10 and 11 the system requires the location permission to scan for Bluetooth devices: Grapevine never reads your location.</li>
         <li><strong>Camera:</strong> to scan an invite's QR code and to take the photos you send. Optional.</li>
         <li><strong>Microphone:</strong> only while you record a voice note. Optional.</li>
         <li><strong>Notifications:</strong> to tell you about new messages and people coming into range.</li>

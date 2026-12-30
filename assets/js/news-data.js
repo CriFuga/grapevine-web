@@ -25,6 +25,34 @@ window.GRAPEVINE_RELEASE = {
 
 window.GRAPEVINE_NEWS = [
   {
+    build: 395,
+    date: "2026-12-22",
+    title: "Punto d'incontro e Trova",
+    items: [
+      "Prima di tutto: la build 395 e la 352 non si vedono e non si collegano. Il modo in cui due telefoni si riconoscono è stato rifatto, più sicuro. Aggiornate tutti: con l'aggiornamento gruppi e chat ripartono da zero (il tuo nome resta), quindi rifate il gruppo e mandate di nuovo gli inviti.",
+      "Punto d'incontro: dal menu di una chat fissi un luogo e un'ora, per esempio “Uscita B” alle 18:30. Resta in cima alla chat su ogni telefono e ognuno risponde “Arrivo”, “Sono qui” o “Non ce la faccio”.",
+      "Dieci minuti prima arriva un promemoria. Da un quarto d'ora prima, con la chat aperta, la scheda fa l'appello da sola e mostra chi è già a portata. Nessuna posizione viaggia: il luogo è quello che scrivi.",
+      "Trova: dalla riga di un compagno (membri del gruppo, “Chi c'è?”, Vicini) o dalle informazioni di una chat diretta, segui dal vivo il segnale del suo telefono su colonne di LED, con “Ti avvicini”, “Ti allontani” o “Stabile”. Niente metri e niente direzione: dice solo se ti avvicini. Funziona solo con chi è nei tuoi gruppi o nelle tue chat.",
+      "In Vicini ogni persona a portata ha le sue tacche del segnale: prima i compagni, poi chi è fuori dai tuoi gruppi, i più vicini in cima.",
+      "Quattro aspetti in Impostazioni → Tema: Sistema, Scuro, Antracite e Chiaro. Il tabellone resta, anche di giorno. E icone nuove in tutta l'app.",
+      "Tenendo premuta l'icona di Grapevine compare “Elimina tutto”, che porta subito all'ultima domanda."
+    ],
+    tags: ["Gruppi", "Interfaccia", "Protocollo"],
+    en: {
+      title: "Meeting points and Find",
+      items: [
+        "First of all: builds 395 and 352 do not see or link to each other. The way two phones recognise each other has been redone, and made safer. Everyone needs to update: with the update, groups and chats start over (your name stays), so create the group again and send the invites again.",
+        "Meeting point: from a chat's menu you set a place and a time, say “Exit B” at 18:30. It stays at the top of the chat on every phone and everyone answers “On my way”, “I'm here” or “Can't make it”.",
+        "A reminder comes ten minutes before. From a quarter of an hour before, with the chat open, the card calls the roll by itself and shows who is already in range. No location travels: the place is what you write.",
+        "Find: from a companion's row (group members, “Who's here?”, Nearby) or from a direct chat's info, follow their phone's signal live on columns of LEDs, with “Getting closer”, “Getting further” or “Steady”. No metres and no direction: it only says whether you are getting closer. It works only with people in your groups or chats.",
+        "In Nearby every person in range has their own signal bars: companions first, then those not in your groups, the nearest at the top.",
+        "Four looks in Settings → Theme: System, Dark, Anthracite and Light. The board stays, even by day. And new icons across the app.",
+        "Hold Grapevine's icon and “Delete everything” appears, taking you straight to the last question."
+      ],
+      tags: ["Groups", "Interface", "Protocol"]
+    }
+  },
+  {
     build: 352,
     date: "2026-12-18",
     title: "Conferme sul tabellone e chat in bolla",
