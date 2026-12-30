@@ -7,14 +7,12 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
   <script>
-    // GitHub Pages serves this page for any missing path, however deep: on a project site
-    // (user.github.io/<repo>/...) resolve the relative links below against the repository root.
+    // Cloudflare Pages serves this page for any missing path, however deep: resolve the
+    // relative links below against the site's root (not when the file is opened from disk).
     (function () {
-      if (!/\.github\.io$/.test(location.hostname)) return;
-      var repo = location.pathname.split("/")[1];
-      if (!repo) return;
+      if (location.protocol === "file:") return;
       var base = document.createElement("base");
-      base.href = "/" + repo + "/";
+      base.href = "/";
       document.head.appendChild(base);
     })();
     document.documentElement.classList.add("js");

@@ -1,8 +1,8 @@
 # Grapevine — website
 
 Static promo site, devlog and privacy pages for **Grapevine**, the offline group chat over Bluetooth LE
-(Android app `com.fugush.grapevine`, developer "Fugush"). Served by GitHub Pages at
-`https://crifuga.github.io/grapevine-web/`.
+(Android app `com.fugush.grapevine`, developer "Fugush"). Served by Cloudflare Pages at
+`https://grapevine-app.pages.dev/`, uploaded as it is: no build, nothing runs on GitHub.
 
 No build step, no framework, no trackers and **no external requests at all**: fonts, images and scripts are
 all in this folder (no analytics, no Google Fonts, no CDN). The privacy story of the app depends on it, so keep
@@ -20,13 +20,13 @@ grapevine-web/
 ├── news.html           Devlog / release notes, rendered from assets/js/news-data.js
 ├── privacy.html        Privacy policy (IT). Google Play links to this file: keep its name; #en opens en/privacy.html
 ├── delete-data.html    How to delete the data (IT): everything is on the phone; #en opens en/delete-data.html
-├── 404.html            "Volo cancellato" page, served by GitHub Pages for missing paths
+├── 404.html            "Volo cancellato" page, served by Cloudflare Pages for missing paths
 ├── en/
 │   ├── index.html      The home in English: same sections and scripts, English section ids (#how-it-works…)
 │   ├── news.html       The devlog in English, from the `en` texts of news-data.js
 │   ├── privacy.html    The privacy policy in English
 │   └── delete-data.html  How to delete the data, in English
-├── .nojekyll           Tells GitHub Pages to serve the files as they are
+├── .nojekyll           Left from GitHub Pages: not uploaded
 └── assets/
     ├── css/style.css   All the styling (tokens from androidApp ui/theme/Theme.kt)
     ├── js/
@@ -56,7 +56,7 @@ python3 -m http.server 8098
 
 `.claude/launch.json` starts the same server for the Claude desktop app's preview (the folder is git-ignored).
 The browser caches the CSS heuristically: after editing it, reload with the cache bypassed (Ctrl+Shift+R).
-`404.html` is shown only by GitHub Pages, not by the local server: open it directly to check it.
+`404.html` is shown only by Cloudflare Pages, not by the local server: open it directly to check it.
 
 ## Fill in the beta and Google Play links
 
@@ -119,14 +119,22 @@ Two sets, both from `~/src/grapevine/promo/`:
   for i in 1 2 3 4 5 6 7; do magick ~/src/grapevine/promo/out/play/shots/shot-$i.png -resize 720x -quality 82 assets/img/shot-$i.webp; done
   ```
 
-## Deploy (GitHub Pages)
+## Deploy (Cloudflare Pages, direct upload)
 
-Only with Cristian's explicit go-ahead:
+Only with Cristian's explicit go-ahead. The Cloudflare project `grapevine-app` takes the files by direct upload: no
+Git integration and no build, so nothing runs on GitHub or anywhere else. Never use GitHub Pages or GitHub Actions
+for this site (Cristian's rule: nothing that runs on GitHub's servers). The GitHub repository `CriFuga/grapevine-web`
+only keeps the source.
 
-1. Push this folder to the **public** repository `CriFuga/grapevine-web`.
-2. Repository → Settings → Pages → Source: `main` branch, `/ (root)`.
-3. The site goes live at `https://crifuga.github.io/grapevine-web/`, the privacy policy at
-   `https://crifuga.github.io/grapevine-web/privacy.html`.
+1. Put only the site's files in a zip (not `.git`, `.claude/`, `docs/`, `README.md`, `.gitignore`, `.nojekyll`):
+
+   ```bash
+   zip -qr ~/grapevine-site.zip index.html news.html privacy.html delete-data.html 404.html en assets
+   ```
+
+2. Cloudflare dashboard → Workers & Pages → `grapevine-app` → Create deployment → upload the zip.
+3. The site is live at `https://grapevine-app.pages.dev/`, the privacy policy at
+   `https://grapevine-app.pages.dev/privacy.html` (Cloudflare drops the `.html` with a redirect).
 
 ## Notes
 
@@ -139,4 +147,4 @@ Only with Cristian's explicit go-ahead:
   and the cipher's final state), except the devlog list.
 - The fonts are TTF (~700 KB together). Converting them to subset WOFF2 would save most of that; it needs
   `fonttools`/`woff2`, which are not installed here.
-- GitHub Pages logs visitors' IP addresses like any host; the privacy policy says so in section 10.
+- Cloudflare logs visitors' IP addresses like any host; the privacy policy says so in section 10.
