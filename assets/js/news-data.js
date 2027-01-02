@@ -25,6 +25,30 @@ window.GRAPEVINE_RELEASE = {
 
 window.GRAPEVINE_NEWS = [
   {
+    build: 407,
+    date: "2026-12-23",
+    title: "Correzioni di sicurezza",
+    items: [
+      "Uscendo da un gruppo, i suoi messaggi, foto e vocali si cancellano subito da questo telefono. Se rientri, la storia torna dagli altri membri.",
+      "Dopo una revisione della sicurezza: i telefoni fuori dai tuoi gruppi non possono più tenere occupati i collegamenti, e chi non condivide gruppi con te può chiederti una chat al massimo tre volte in dieci minuti.",
+      "Anche l'invito a chi conosci già aspetta che confermiate le quattro emoji del codice di sicurezza.",
+      "Impostazioni e benvenuto dicono meglio cosa vedono i telefoni vicini: da visibile ti riconoscono da un giorno all'altro; da non visibile non sanno chi sei, ma uno scanner Bluetooth può notare un telefono con Grapevine.",
+      "Nessuna funzione nuova: punto d'incontro e Trova sono arrivati con la 395. Conviene che tutto il gruppo aggiorni alla 407."
+    ],
+    tags: ["Sicurezza", "Privacy"],
+    en: {
+      title: "Security fixes",
+      items: [
+        "When you leave a group, its messages, photos and voice notes are erased from this phone at once. If you come back, the history returns from the other members.",
+        "After a security review: phones outside your groups can no longer keep the links busy, and someone who shares no group with you can ask you for a chat at most three times in ten minutes.",
+        "An invite to someone you already know also waits until you both confirm the four emoji of the verification code.",
+        "Settings and the welcome say more clearly what phones nearby see: when visible, they recognise you from one day to the next; when not visible, they are not told who you are, but a Bluetooth scanner can notice a phone with Grapevine.",
+        "No new features: meeting points and Find came with 395. It is best if the whole group updates to 407."
+      ],
+      tags: ["Security", "Privacy"]
+    }
+  },
+  {
     build: 395,
     date: "2026-12-22",
     title: "Punto d'incontro e Trova",
@@ -34,6 +58,7 @@ window.GRAPEVINE_NEWS = [
       "Dieci minuti prima arriva un promemoria. Da un quarto d'ora prima, con la chat aperta, la scheda fa l'appello da sola e mostra chi è già a portata. Nessuna posizione viaggia: il luogo è quello che scrivi.",
       "Trova: dalla riga di un compagno (membri del gruppo, “Chi c'è?”, Vicini) o dalle informazioni di una chat diretta, segui dal vivo il segnale del suo telefono su colonne di LED, con “Ti avvicini”, “Ti allontani” o “Stabile”. Niente metri e niente direzione: dice solo se ti avvicini. Funziona solo con chi è nei tuoi gruppi o nelle tue chat.",
       "In Vicini ogni persona a portata ha le sue tacche del segnale: prima i compagni, poi chi è fuori dai tuoi gruppi, i più vicini in cima.",
+      "Foto e vocali viaggiano più veloci tra due telefoni collegati.",
       "Quattro aspetti in Impostazioni → Tema: Sistema, Scuro, Antracite e Chiaro. Il tabellone resta, anche di giorno. E icone nuove in tutta l'app.",
       "Tenendo premuta l'icona di Grapevine compare “Elimina tutto”, che porta subito all'ultima domanda."
     ],
@@ -46,6 +71,7 @@ window.GRAPEVINE_NEWS = [
         "A reminder comes ten minutes before. From a quarter of an hour before, with the chat open, the card calls the roll by itself and shows who is already in range. No location travels: the place is what you write.",
         "Find: from a companion's row (group members, “Who's here?”, Nearby) or from a direct chat's info, follow their phone's signal live on columns of LEDs, with “Getting closer”, “Getting further” or “Steady”. No metres and no direction: it only says whether you are getting closer. It works only with people in your groups or chats.",
         "In Nearby every person in range has their own signal bars: companions first, then those not in your groups, the nearest at the top.",
+        "Photos and voice notes travel faster between two linked phones.",
         "Four looks in Settings → Theme: System, Dark, Anthracite and Light. The board stays, even by day. And new icons across the app.",
         "Hold Grapevine's icon and “Delete everything” appears, taking you straight to the last question."
       ],
